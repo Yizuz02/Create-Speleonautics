@@ -1,0 +1,34 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "R": {
+      "item": "simulated:rope_connector"
+    },
+    "H": {
+      "item": "alexscaves:tough_hide"
+    },
+    "I": {
+      "item": "create:iron_sheet"
+    },
+    "C": {
+      "item": "minecraft:chain"
+    },
+    "W": {
+      "item": "minecraft:white_wool"
+    }
+  },
+  "pattern": [
+    "R   R",
+    "H   H",
+    "ICWCI",
+    " I I ",
+    " C C ",
+    "  H  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "speleonautics:tremorsaurus_harness"
+  }
+}

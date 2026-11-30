@@ -1,0 +1,30 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.speleonautics.mixin",
+  "refmap": "speleonautics.refmap.json",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "FrogportCatchMixin",
+    "HarnessCarrierMixin",
+    "HarnessDismountMixin",
+    "HarnessPanelBoundsMixin",
+    "HarnessSubLevelCollisionMixin",
+    "HarnessTrackingMixin",
+    "HarnessRiddenMovementMixin",
+    "HarnessVehiclePacketMixin",
+    "SableBlockPhysicsMixin"
+  ],
+  "client": [
+    "FrogportRendererMixin",
+    "FrogportVisualMixin",
+    "HarnessRiddenRenderMixin",
+    "HarnessCameraPerspectiveMixin",
+    "HarnessCameraSetupMixin",
+    "HarnessCameraSubLevelMixin",
+    "SubterranodonDeliveryPoseMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "selector": "speleonautics:harness_panel",
+  "properties": {
+    "sable:mass": 1.0
+  }
+}
