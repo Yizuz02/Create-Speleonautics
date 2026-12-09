@@ -1,0 +1,72 @@
+{
+  "variants": {
+    "eggs=1": [
+      {
+        "model": "speleonautics:block/egg/cooked_subterranodon_egg_1"
+      },
+      {
+        "model": "speleonautics:block/egg/cooked_subterranodon_egg_1",
+        "y": 90
+      },
+      {
+        "model": "speleonautics:block/egg/cooked_subterranodon_egg_1",
+        "y": 180
+      },
+      {
+        "model": "speleonautics:block/egg/cooked_subterranodon_egg_1",
+        "y": 270
+      }
+    ],
+    "eggs=2": [
+      {
+        "model": "speleonautics:block/egg/cooked_subterranodon_egg_2"
+      },
+      {
+        "model": "speleonautics:block/egg/cooked_subterranodon_egg_2",
+        "y": 90
+      },
+      {
+        "model": "speleonautics:block/egg/cooked_subterranodon_egg_2",
+        "y": 180
+      },
+      {
+        "model": "speleonautics:block/egg/cooked_subterranodon_egg_2",
+        "y": 270
+      }
+    ],
+    "eggs=3": [
+      {
+        "model": "speleonautics:block/egg/cooked_subterranodon_egg_3"
+      },
+      {
+        "model": "speleonautics:block/egg/cooked_subterranodon_egg_3",
+        "y": 90
+      },
+      {
+        "model": "speleonautics:block/egg/cooked_subterranodon_egg_3",
+        "y": 180
+      },
+      {
+        "model": "speleonautics:block/egg/cooked_subterranodon_egg_3",
+        "y": 270
+      }
+    ],
+    "eggs=4": [
+      {
+        "model": "speleonautics:block/egg/cooked_subterranodon_egg_4"
+      },
+      {
+        "model": "speleonautics:block/egg/cooked_subterranodon_egg_4",
+        "y": 90
+      },
+      {
+        "model": "speleonautics:block/egg/cooked_subterranodon_egg_4",
+        "y": 180
+      },
+      {
+        "model": "speleonautics:block/egg/cooked_subterranodon_egg_4",
+        "y": 270
+      }
+    ]
+  }
+}

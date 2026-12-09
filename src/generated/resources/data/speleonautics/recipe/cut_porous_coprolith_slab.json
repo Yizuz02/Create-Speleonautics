@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "speleonautics:cut_porous_coprolith"
+    }
+  },
+  "result": {
+    "id": "speleonautics:cut_porous_coprolith_slab",
+    "count": 6
+  }
+}

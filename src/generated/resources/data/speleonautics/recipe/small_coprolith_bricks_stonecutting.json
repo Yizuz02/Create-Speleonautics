@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "speleonautics:stone_types/coprolith"
+  },
+  "result": {
+    "id": "speleonautics:small_coprolith_bricks",
+    "count": 1
+  }
+}

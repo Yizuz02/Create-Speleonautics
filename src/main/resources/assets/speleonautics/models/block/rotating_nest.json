@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/bearing/block",
+  "textures": {
+    "back": "speleonautics:block/insulated_gearbox",
+    "side": "speleonautics:block/rotating_nest_bearing"
+  }
+}

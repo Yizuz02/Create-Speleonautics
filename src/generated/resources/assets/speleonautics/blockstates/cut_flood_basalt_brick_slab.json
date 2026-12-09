@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "speleonautics:block/cut_flood_basalt_brick_slab"
+    },
+    "type=top": {
+      "model": "speleonautics:block/cut_flood_basalt_brick_slab_top"
+    },
+    "type=double": {
+      "model": "speleonautics:block/cut_flood_basalt_bricks"
+    }
+  }
+}

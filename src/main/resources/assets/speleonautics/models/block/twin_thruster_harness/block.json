@@ -1,0 +1,4021 @@
+{
+  "credit": "Made with Blockbench",
+  "loader": "neoforge:composite",
+  "ambientocclusion": false,
+  "textures": {
+    "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+    "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+  },
+  "transform": {
+    "translation": [
+      0,
+      0.009375,
+      0
+    ],
+    "origin": "center"
+  },
+  "children": {
+    "part_0": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          0.234375,
+          0.484375,
+          0.68125
+        ],
+        "rotation": [
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            3,
+            1.5,
+            5
+          ],
+          "to": [
+            13,
+            7.5,
+            13
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                1,
+                5,
+                2.25,
+                5.75
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                0,
+                5,
+                1,
+                5.75
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                3.25,
+                5,
+                4.5,
+                5.75
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                2.25,
+                5,
+                3.25,
+                5.75
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                2.25,
+                5,
+                1,
+                4
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                3.5,
+                4,
+                2.25,
+                5
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            2,
+            0.5,
+            13
+          ],
+          "to": [
+            7,
+            5.5,
+            16
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.375,
+                6.375,
+                8,
+                7
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                7,
+                6.375,
+                7.375,
+                7
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                8.375,
+                6.375,
+                9,
+                7
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                8,
+                6.375,
+                8.375,
+                7
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                8,
+                6.375,
+                7.375,
+                6
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                8.625,
+                6,
+                8,
+                6.375
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            3,
+            0.6,
+            13.8
+          ],
+          "to": [
+            6,
+            4.6,
+            15.8
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.25,
+                7.875,
+                7.625,
+                8.375
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                7,
+                7.875,
+                7.25,
+                8.375
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                7.875,
+                7.875,
+                8.25,
+                8.375
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                7.625,
+                7.875,
+                7.875,
+                8.375
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                7.625,
+                7.875,
+                7.25,
+                7.625
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                8,
+                7.625,
+                7.625,
+                7.875
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            3,
+            5.5,
+            13
+          ],
+          "to": [
+            7,
+            7.5,
+            14
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                3.125,
+                8,
+                3.625,
+                8.25
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                3,
+                8,
+                3.125,
+                8.25
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                3.75,
+                8,
+                4.25,
+                8.25
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                3.625,
+                8,
+                3.75,
+                8.25
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                3.625,
+                8,
+                3.125,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                4.125,
+                7.875,
+                3.625,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            9,
+            5.5,
+            13
+          ],
+          "to": [
+            13,
+            7.5,
+            14
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                3.625,
+                8,
+                3.125,
+                8.25
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                3.75,
+                8,
+                3.625,
+                8.25
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                4.25,
+                8,
+                3.75,
+                8.25
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                3.125,
+                8,
+                3,
+                8.25
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                3.125,
+                8,
+                3.625,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                3.625,
+                7.875,
+                4.125,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            10,
+            0.6,
+            13.8
+          ],
+          "to": [
+            13,
+            4.6,
+            15.8
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.25,
+                7.875,
+                7.625,
+                8.375
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                7,
+                7.875,
+                7.25,
+                8.375
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                7.875,
+                7.875,
+                8.25,
+                8.375
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                7.625,
+                7.875,
+                7.875,
+                8.375
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                7.625,
+                7.875,
+                7.25,
+                7.625
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                8,
+                7.625,
+                7.625,
+                7.875
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            9,
+            0.5,
+            13
+          ],
+          "to": [
+            14,
+            5.5,
+            16
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                8,
+                6.375,
+                7.375,
+                7
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                8.375,
+                6.375,
+                8,
+                7
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                9,
+                6.375,
+                8.375,
+                7
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                7.375,
+                6.375,
+                7,
+                7
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                7.375,
+                6.375,
+                8,
+                6
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                8,
+                6,
+                8.625,
+                6.375
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            5,
+            15.5,
+            6
+          ],
+          "to": [
+            11,
+            17.5,
+            12
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.75,
+                7.75,
+                1.5,
+                8
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                0,
+                7.75,
+                0.75,
+                8
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                2.25,
+                7.75,
+                3,
+                8
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                1.5,
+                7.75,
+                2.25,
+                8
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                1.5,
+                7.75,
+                0.75,
+                7
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            6,
+            17.5,
+            7
+          ],
+          "to": [
+            10,
+            18.5,
+            11
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                7.5,
+                8,
+                7.625
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                7,
+                7.5,
+                7.5,
+                7.625
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                8.5,
+                7.5,
+                9,
+                7.625
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                8,
+                7.5,
+                8.5,
+                7.625
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                8,
+                7.5,
+                7.5,
+                7
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            4,
+            7.5,
+            5
+          ],
+          "to": [
+            12,
+            15.5,
+            13
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                5.5,
+                5,
+                6.5,
+                6
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.5,
+                5,
+                5.5,
+                6
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                5,
+                8.5,
+                6
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                6.5,
+                5,
+                7.5,
+                6
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                6.5,
+                5,
+                5.5,
+                4
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                4,
+                6.5,
+                5
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            4,
+            -0.5,
+            5
+          ],
+          "to": [
+            12,
+            1.5,
+            13
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                1,
+                6.75,
+                2,
+                7
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                0,
+                6.75,
+                1,
+                7
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                3,
+                6.75,
+                4,
+                7
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                2,
+                6.75,
+                3,
+                7
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                2,
+                6.75,
+                1,
+                5.75
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                3,
+                5.75,
+                2,
+                6.75
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            4,
+            7.5,
+            13
+          ],
+          "to": [
+            12,
+            15.5,
+            14
+          ],
+          "faces": {
+            "east": {
+              "uv": [
+                5,
+                8.125,
+                5.125,
+                9.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5,
+                9.25,
+                6,
+                10.25
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                5.125,
+                8.125,
+                5.25,
+                9.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                3,
+                7.375,
+                4,
+                7.5
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                3,
+                7.5,
+                4,
+                7.625
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_1": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          0.234375,
+          0.546875,
+          0.68125
+        ],
+        "rotation": [
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            5,
+            9.5,
+            13
+          ],
+          "to": [
+            11,
+            15.5,
+            14
+          ],
+          "faces": {
+            "east": {
+              "uv": [
+                5.25,
+                8.125,
+                5.375,
+                8.875
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                0,
+                10,
+                0.75,
+                10.75
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                5.375,
+                8.125,
+                5.5,
+                8.875
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                3,
+                7.625,
+                3.75,
+                7.75
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                3,
+                7.75,
+                3.75,
+                7.875
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_2": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          0.234375,
+          0.546875,
+          1.05625
+        ],
+        "rotation": [
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            6,
+            13.5,
+            19
+          ],
+          "to": [
+            10,
+            15.5,
+            20
+          ],
+          "faces": {
+            "east": {
+              "uv": [
+                3.75,
+                7,
+                3.875,
+                7.25
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                4,
+                5.75,
+                4.5,
+                6
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                3.875,
+                7,
+                4,
+                7.25
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                2,
+                8,
+                2.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                2.5,
+                8,
+                3,
+                8.125
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_3": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          0.007454,
+          1.025114,
+          0.490625
+        ],
+        "rotation": [
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            -0.88074,
+            15.10182,
+            7.35
+          ],
+          "to": [
+            1.11926,
+            17.70182,
+            8.35
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                3.125,
+                7.125,
+                3.375,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                3,
+                7.125,
+                3.125,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                3.5,
+                7.125,
+                3.75,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                3.375,
+                7.125,
+                3.5,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                3.375,
+                7.125,
+                3.125,
+                7
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                3.625,
+                7,
+                3.375,
+                7.125
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            -0.88074,
+            18.10182,
+            7.35
+          ],
+          "to": [
+            1.11926,
+            20.70182,
+            8.35
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                3.125,
+                7.125,
+                3.375,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                3,
+                7.125,
+                3.125,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                3.5,
+                7.125,
+                3.75,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                3.375,
+                7.125,
+                3.5,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                3.375,
+                7.125,
+                3.125,
+                7
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                3.625,
+                7,
+                3.375,
+                7.125
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            -0.88074,
+            12.10182,
+            7.35
+          ],
+          "to": [
+            1.11926,
+            14.70182,
+            8.35
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                3.125,
+                7.125,
+                3.375,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                3,
+                7.125,
+                3.125,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                3.5,
+                7.125,
+                3.75,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                3.375,
+                7.125,
+                3.5,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                3.375,
+                7.125,
+                3.125,
+                7
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                3.625,
+                7,
+                3.375,
+                7.125
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_4": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          0.33613,
+          0.623237,
+          0.484375
+        ],
+        "rotation": [
+          {
+            "z": -85
+          },
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            0.51438,
+            9.57179,
+            6.21472
+          ],
+          "to": [
+            4.51438,
+            10.57179,
+            7.21472
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.375,
+                8,
+                4.875,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.25,
+                8,
+                4.375,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5,
+                8,
+                5.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                4.875,
+                8,
+                5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                4.875,
+                8,
+                4.375,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                5.375,
+                7.875,
+                4.875,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            0.51438,
+            12.57179,
+            6.21472
+          ],
+          "to": [
+            4.51438,
+            13.57179,
+            7.21472
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.375,
+                8,
+                4.875,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.25,
+                8,
+                4.375,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5,
+                8,
+                5.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                4.875,
+                8,
+                5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                4.875,
+                8,
+                4.375,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                5.375,
+                7.875,
+                4.875,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            0.51438,
+            6.57179,
+            6.21472
+          ],
+          "to": [
+            4.51438,
+            7.57179,
+            7.21472
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.375,
+                8,
+                4.875,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.25,
+                8,
+                4.375,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5,
+                8,
+                5.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                4.875,
+                8,
+                5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                4.875,
+                8,
+                4.375,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                5.375,
+                7.875,
+                4.875,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_5": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          0.33613,
+          0.903125,
+          0.484375
+        ],
+        "rotation": [
+          {
+            "z": -65
+          },
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            1.51438,
+            14.05,
+            6.21472
+          ],
+          "to": [
+            4.51438,
+            15.05,
+            7.21472
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.625,
+                8,
+                5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.5,
+                8,
+                4.625,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5.125,
+                8,
+                5.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                5,
+                8,
+                5.125,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                5,
+                8,
+                4.625,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                5.375,
+                7.875,
+                5,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            1.51438,
+            17.05,
+            6.21472
+          ],
+          "to": [
+            4.51438,
+            18.05,
+            7.21472
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.625,
+                8,
+                5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.5,
+                8,
+                4.625,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5.125,
+                8,
+                5.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                5,
+                8,
+                5.125,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                5,
+                8,
+                4.625,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                5.375,
+                7.875,
+                5,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_6": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          0.21113,
+          1.153125,
+          0.484375
+        ],
+        "rotation": [
+          {
+            "z": 25
+          },
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            -0.58562,
+            17.95,
+            6.11472
+          ],
+          "to": [
+            2.61438,
+            19.150000000000002,
+            7.3147199999999994
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.625,
+                8,
+                5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.5,
+                8,
+                4.625,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5.125,
+                8,
+                5.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                5,
+                8,
+                5.125,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                5,
+                8,
+                4.625,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                5.375,
+                7.875,
+                5,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            -0.58562,
+            20.95,
+            6.11472
+          ],
+          "to": [
+            2.61438,
+            22.150000000000002,
+            7.3147199999999994
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.625,
+                8,
+                5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.5,
+                8,
+                4.625,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5.125,
+                8,
+                5.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                5,
+                8,
+                5.125,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                5,
+                8,
+                4.625,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                5.375,
+                7.875,
+                5,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_7": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          0.33613,
+          0.915625,
+          0.484375
+        ],
+        "rotation": [
+          {
+            "z": -65
+          },
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            1.76652,
+            11.25,
+            6.09715
+          ],
+          "to": [
+            4.76652,
+            12.25,
+            7.09715
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.625,
+                8,
+                5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.5,
+                8,
+                4.625,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5.125,
+                8,
+                5.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                5,
+                8,
+                5.125,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                5,
+                8,
+                4.625,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                5.375,
+                7.875,
+                5,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_8": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          0.21113,
+          1.165625,
+          0.484375
+        ],
+        "rotation": [
+          {
+            "z": 25
+          },
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            -0.33348,
+            15.15,
+            5.99715
+          ],
+          "to": [
+            2.86652,
+            16.35,
+            7.19715
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.625,
+                8,
+                5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.5,
+                8,
+                4.625,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5.125,
+                8,
+                5.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                5,
+                8,
+                5.125,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                5,
+                8,
+                4.625,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                5.375,
+                7.875,
+                5,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_9": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          0.866138,
+          0.914221,
+          0.481737
+        ],
+        "rotation": [
+          {
+            "z": 180
+          },
+          {
+            "x": 92.5
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            10.86926,
+            13.26287,
+            8.98659
+          ],
+          "to": [
+            12.86926,
+            15.86287,
+            9.98659
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                3.125,
+                7.125,
+                3.375,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                3,
+                7.125,
+                3.125,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                3.5,
+                7.125,
+                3.75,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                3.375,
+                7.125,
+                3.5,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                3.375,
+                7.125,
+                3.125,
+                7
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                3.625,
+                7,
+                3.375,
+                7.125
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            10.86926,
+            16.26287,
+            8.98659
+          ],
+          "to": [
+            12.86926,
+            18.86287,
+            9.98659
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                3.125,
+                7.125,
+                3.375,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                3,
+                7.125,
+                3.125,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                3.5,
+                7.125,
+                3.75,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                3.375,
+                7.125,
+                3.5,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                3.375,
+                7.125,
+                3.125,
+                7
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                3.625,
+                7,
+                3.375,
+                7.125
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            10.86926,
+            10.26287,
+            8.98659
+          ],
+          "to": [
+            12.86926,
+            12.86287,
+            9.98659
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                3.125,
+                7.125,
+                3.375,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                3,
+                7.125,
+                3.125,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                3.5,
+                7.125,
+                3.75,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                3.375,
+                7.125,
+                3.5,
+                7.375
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                3.375,
+                7.125,
+                3.125,
+                7
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                3.625,
+                7,
+                3.375,
+                7.125
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_10": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          0.866138,
+          0.914221,
+          0.481737
+        ],
+        "rotation": [
+          {
+            "z": -95.00474
+          },
+          {
+            "y": -2.49048
+          },
+          {
+            "x": 90.21803
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            13.91128,
+            13.9823,
+            9.02472
+          ],
+          "to": [
+            17.91128,
+            14.9823,
+            10.02472
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.375,
+                8,
+                4.875,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.25,
+                8,
+                4.375,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5,
+                8,
+                5.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                4.875,
+                8,
+                5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                4.875,
+                8,
+                4.375,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                5.375,
+                7.875,
+                4.875,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            13.91128,
+            16.9823,
+            9.02472
+          ],
+          "to": [
+            17.91128,
+            17.9823,
+            10.02472
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.375,
+                8,
+                4.875,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.25,
+                8,
+                4.375,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5,
+                8,
+                5.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                4.875,
+                8,
+                5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                4.875,
+                8,
+                4.375,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                5.375,
+                7.875,
+                4.875,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            13.91128,
+            10.9823,
+            9.02472
+          ],
+          "to": [
+            17.91128,
+            11.9823,
+            10.02472
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.375,
+                8,
+                4.875,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.25,
+                8,
+                4.375,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5,
+                8,
+                5.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                4.875,
+                8,
+                5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                4.875,
+                8,
+                4.375,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                5.375,
+                7.875,
+                4.875,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_11": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          0.866138,
+          0.914221,
+          0.481737
+        ],
+        "rotation": [
+          {
+            "z": -115.0209
+          },
+          {
+            "y": -2.26564
+          },
+          {
+            "x": 91.0571
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            11.5355,
+            14.17764,
+            9.06185
+          ],
+          "to": [
+            14.5355,
+            15.17764,
+            10.06185
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.625,
+                8,
+                5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.5,
+                8,
+                4.625,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5.125,
+                8,
+                5.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                5,
+                8,
+                5.125,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                5,
+                8,
+                4.625,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                5.375,
+                7.875,
+                5,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            11.5355,
+            17.17764,
+            9.06185
+          ],
+          "to": [
+            14.5355,
+            18.17764,
+            10.06185
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.625,
+                8,
+                5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.5,
+                8,
+                4.625,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5.125,
+                8,
+                5.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                5,
+                8,
+                5.125,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                5,
+                8,
+                4.625,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                5.375,
+                7.875,
+                5,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            11.60655,
+            11.18636,
+            9.02872
+          ],
+          "to": [
+            14.60655,
+            12.18636,
+            10.02872
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.625,
+                8,
+                5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.5,
+                8,
+                4.625,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5.125,
+                8,
+                5.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                5,
+                8,
+                5.125,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                5,
+                8,
+                4.625,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                5.375,
+                7.875,
+                5,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_12": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          0.866138,
+          0.914221,
+          0.481737
+        ],
+        "rotation": [
+          {
+            "z": 155.02089
+          },
+          {
+            "y": 1.05627
+          },
+          {
+            "x": 92.26603
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            12.66008,
+            14.25211,
+            8.99855
+          ],
+          "to": [
+            15.86008,
+            15.45211,
+            10.19855
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.625,
+                8,
+                5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.5,
+                8,
+                4.625,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5.125,
+                8,
+                5.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                5,
+                8,
+                5.125,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                5,
+                8,
+                4.625,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                5.375,
+                7.875,
+                5,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            12.66008,
+            17.25211,
+            8.99855
+          ],
+          "to": [
+            15.86008,
+            18.45211,
+            10.19855
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.625,
+                8,
+                5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.5,
+                8,
+                4.625,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5.125,
+                8,
+                5.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                5,
+                8,
+                5.125,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                5,
+                8,
+                4.625,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                5.375,
+                7.875,
+                5,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            12.99666,
+            11.26084,
+            9.06206
+          ],
+          "to": [
+            16.19666,
+            12.46084,
+            10.26206
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.625,
+                8,
+                5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4.5,
+                8,
+                4.625,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5.125,
+                8,
+                5.5,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                5,
+                8,
+                5.125,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                5,
+                8,
+                4.625,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                5.375,
+                7.875,
+                5,
+                8
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_13": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          0.171875,
+          0.734375,
+          0.86875
+        ],
+        "rotation": [
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            -11,
+            -5.5,
+            4
+          ],
+          "to": [
+            1,
+            5.5,
+            16
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                5.5,
+                7.875,
+                7,
+                9.25
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                2,
+                8.25,
+                3.5,
+                9.625
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                3.5,
+                8.25,
+                5,
+                9.625
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                3.5,
+                8.25,
+                2,
+                9.625
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            -12,
+            2.5,
+            3
+          ],
+          "to": [
+            2,
+            8.5,
+            17
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                9,
+                6.5,
+                10.75,
+                7.25
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                9,
+                6.5,
+                10.75,
+                7.25
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                9,
+                6.5,
+                10.75,
+                7.25
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                10.75,
+                6.5,
+                9,
+                7.25
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                8,
+                2,
+                9.75,
+                3.75
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            -13,
+            8.5,
+            2
+          ],
+          "to": [
+            3,
+            24.5,
+            18
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                2,
+                2,
+                4,
+                4
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                0,
+                2,
+                2,
+                4
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                6,
+                2,
+                8,
+                4
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                4,
+                2,
+                6,
+                4
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                4,
+                2,
+                2,
+                0
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                6,
+                0,
+                4,
+                2
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            1,
+            -5.5,
+            4
+          ],
+          "to": [
+            -11,
+            5.5,
+            16
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                8.25,
+                7.625,
+                9.75,
+                9
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                8.5,
+                3.75,
+                10,
+                5.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                9,
+                5.125,
+                10.5,
+                6.5
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                10,
+                3.75,
+                8.5,
+                5.125
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_14": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          0.171875,
+          0.734375,
+          0.61875
+        ],
+        "rotation": [
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            -12,
+            20.5,
+            -1
+          ],
+          "to": [
+            2,
+            24.5,
+            13
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                2,
+                9.625,
+                3.75,
+                10.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                2,
+                9.625,
+                3.75,
+                10.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                2,
+                9.625,
+                3.75,
+                10.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                2,
+                9.625,
+                3.75,
+                10.125
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_15": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          0.171875,
+          0.734375,
+          0.49375
+        ],
+        "rotation": [
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            -13,
+            22.5,
+            -4
+          ],
+          "to": [
+            3,
+            25.5,
+            12
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                9.75,
+                2,
+                11.75,
+                2.375
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                9.75,
+                2,
+                11.75,
+                2.375
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                9.75,
+                2,
+                11.75,
+                2.375
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                9.75,
+                2,
+                11.75,
+                2.375
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                2,
+                0,
+                4,
+                2
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                2,
+                0,
+                4,
+                2
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_16": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          0.171875,
+          0.734375,
+          0.30625
+        ],
+        "rotation": [
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            -10,
+            22.5,
+            -4
+          ],
+          "to": [
+            0,
+            26.5,
+            6
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                9.75,
+                7.625,
+                11,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                9.75,
+                7.625,
+                11,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                9.75,
+                7.625,
+                11,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                9.75,
+                7.625,
+                11,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                2.375,
+                0.375,
+                3.625,
+                1.625
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_17": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          0.171875,
+          0.734375,
+          0.05625
+        ],
+        "rotation": [
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            -8,
+            22.5,
+            -6
+          ],
+          "to": [
+            -2,
+            31.5,
+            0
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.75,
+                6.75,
+                5.5,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4,
+                6.75,
+                4.75,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                6.25,
+                6.75,
+                7,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                5.5,
+                6.75,
+                6.25,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                5.5,
+                6.75,
+                4.75,
+                6
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                6.25,
+                6,
+                5.5,
+                6.75
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_18": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          1.796875,
+          0.734375,
+          0.86875
+        ],
+        "rotation": [
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            15,
+            -5.5,
+            4
+          ],
+          "to": [
+            27,
+            5.5,
+            16
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7,
+                7.875,
+                5.5,
+                9.25
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                2,
+                8.25,
+                3.5,
+                9.625
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                5,
+                8.25,
+                3.5,
+                9.625
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                3.5,
+                8.25,
+                2,
+                9.625
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            14,
+            2.5,
+            3
+          ],
+          "to": [
+            28,
+            8.5,
+            17
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                9,
+                6.5,
+                10.75,
+                7.25
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                9,
+                6.5,
+                10.75,
+                7.25
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                9,
+                6.5,
+                10.75,
+                7.25
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                10.75,
+                6.5,
+                9,
+                7.25
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                8,
+                2,
+                9.75,
+                3.75
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            13,
+            8.5,
+            2
+          ],
+          "to": [
+            29,
+            24.5,
+            18
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4,
+                2,
+                2,
+                4
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                6,
+                2,
+                4,
+                4
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                8,
+                2,
+                6,
+                4
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                2,
+                2,
+                0,
+                4
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                2,
+                2,
+                4,
+                0
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                4,
+                0,
+                6,
+                2
+              ],
+              "texture": "#2"
+            }
+          }
+        },
+        {
+          "from": [
+            27,
+            -5.5,
+            4
+          ],
+          "to": [
+            15,
+            5.5,
+            16
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                8.25,
+                7.625,
+                9.75,
+                9
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                8.5,
+                3.75,
+                10,
+                5.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                9,
+                5.125,
+                10.5,
+                6.5
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                10,
+                3.75,
+                8.5,
+                5.125
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_19": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          1.796875,
+          0.734375,
+          0.61875
+        ],
+        "rotation": [
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            14,
+            20.5,
+            -1
+          ],
+          "to": [
+            28,
+            24.5,
+            13
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                2,
+                9.625,
+                3.75,
+                10.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                2,
+                9.625,
+                3.75,
+                10.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                2,
+                9.625,
+                3.75,
+                10.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                2,
+                9.625,
+                3.75,
+                10.125
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_20": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          1.796875,
+          0.734375,
+          0.49375
+        ],
+        "rotation": [
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            13,
+            22.5,
+            -4
+          ],
+          "to": [
+            29,
+            25.5,
+            12
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                9.75,
+                2,
+                11.75,
+                2.375
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                9.75,
+                2,
+                11.75,
+                2.375
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                9.75,
+                2,
+                11.75,
+                2.375
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                9.75,
+                2,
+                11.75,
+                2.375
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                2,
+                0,
+                4,
+                2
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                2,
+                0,
+                4,
+                2
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_21": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          1.796875,
+          0.734375,
+          0.30625
+        ],
+        "rotation": [
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            16,
+            22.5,
+            -4
+          ],
+          "to": [
+            26,
+            26.5,
+            6
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                9.75,
+                7.625,
+                11,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                9.75,
+                7.625,
+                11,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                9.75,
+                7.625,
+                11,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                9.75,
+                7.625,
+                11,
+                8.125
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                2.375,
+                0.375,
+                3.625,
+                1.625
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    },
+    "part_22": {
+      "textures": {
+        "2": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank",
+        "particle": "speleonautics:block/twin_thruster_harness/twin_thruster_harness_tank"
+      },
+      "render_type": "minecraft:cutout",
+      "transform": {
+        "origin": [
+          1.796875,
+          0.734375,
+          0.05625
+        ],
+        "rotation": [
+          {
+            "x": -90
+          }
+        ]
+      },
+      "elements": [
+        {
+          "from": [
+            18,
+            22.5,
+            -6
+          ],
+          "to": [
+            24,
+            31.5,
+            0
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.75,
+                6.75,
+                5.5,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "east": {
+              "uv": [
+                4,
+                6.75,
+                4.75,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "south": {
+              "uv": [
+                6.25,
+                6.75,
+                7,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "west": {
+              "uv": [
+                5.5,
+                6.75,
+                6.25,
+                7.875
+              ],
+              "texture": "#2"
+            },
+            "up": {
+              "uv": [
+                5.5,
+                6.75,
+                4.75,
+                6
+              ],
+              "texture": "#2"
+            },
+            "down": {
+              "uv": [
+                6.25,
+                6,
+                5.5,
+                6.75
+              ],
+              "texture": "#2"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

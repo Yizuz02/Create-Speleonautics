@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "speleonautics:block/humidity_fan_side"
+  },
+  "children": {
+    "housing": { "parent": "speleonautics:block/humidity_fan/block" },
+    "windows": { "parent": "speleonautics:block/humidity_fan/windows" }
+  }
+}

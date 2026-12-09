@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "speleonautics:stone_types/radrock"
+  },
+  "result": {
+    "id": "speleonautics:small_radrock_brick_slab",
+    "count": 2
+  }
+}

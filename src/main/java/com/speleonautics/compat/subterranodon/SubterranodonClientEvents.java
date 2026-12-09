@@ -7,10 +7,17 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 
 @EventBusSubscriber(modid = Speleonautics.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class SubterranodonClientEvents {
     private SubterranodonClientEvents() {
+    }
+
+    @SubscribeEvent
+    public static void registerControls(RegisterKeyMappingsEvent event) {
+        event.register(ThrusterClientControls.BOOST);
+        event.register(SubterranodonDropControls.DROP_BOMB);
     }
 
     @SubscribeEvent

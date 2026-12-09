@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "speleonautics:polished_cut_guanostone_slab"
+    },
+    {
+      "item": "speleonautics:polished_cut_guanostone_slab"
+    }
+  ],
+  "result": {
+    "id": "speleonautics:polished_cut_guanostone"
+  }
+}

@@ -1,0 +1,38 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout_mipped",
+	"textures": {
+		"particle": "speleonautics:block/insulated_glass_panel_edge",
+		"edge": "speleonautics:block/insulated_glass_panel_edge"
+	},
+	"elements": [
+		{
+			"name": "Retracted leaves",
+			"from": [0, 14, 2],
+			"to": [16, 16, 10],
+			"faces": {
+				"north": {"uv": [14, 0, 16, 16], "rotation": 90, "texture": "#edge"},
+				"east": {"uv": [14, 0, 16, 8], "rotation": 90, "texture": "#edge"},
+				"south": {"uv": [0, 0, 2, 16], "rotation": 90, "texture": "#edge"},
+				"west": {"uv": [0, 1, 2, 9], "rotation": 90, "texture": "#edge"},
+				"up": {"uv": [0, 0, 16, 8], "texture": "#edge"},
+				"down": {"uv": [0, 8, 16, 16], "texture": "#edge"}
+			}
+		},
+		{
+			"name": "Copper hinge plate",
+			"from": [6, 14, 0],
+			"to": [10, 16, 2],
+			"faces": {
+				"north": {"uv": [1, 10, 3, 14], "rotation": 90, "texture": "#edge"},
+				"east": {"uv": [14, 0, 16, 2], "texture": "#edge"},
+				"south": {"uv": [14, 3, 16, 7], "rotation": 90, "texture": "#edge"},
+				"west": {"uv": [0, 0, 2, 2], "texture": "#edge"},
+				"up": {"uv": [0, 6, 2, 10], "rotation": 90, "texture": "#edge"},
+				"down": {"uv": [14, 8, 16, 12], "rotation": 90, "texture": "#edge"}
+			}
+		}
+	]
+}

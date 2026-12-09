@@ -1,0 +1,19 @@
+{
+  "values": [
+    "alexscaves:flood_basalt",
+    "speleonautics:cut_flood_basalt",
+    "speleonautics:polished_cut_flood_basalt",
+    "speleonautics:cut_flood_basalt_bricks",
+    "speleonautics:small_flood_basalt_bricks",
+    "speleonautics:layered_flood_basalt",
+    "speleonautics:cut_flood_basalt_pillar",
+    "speleonautics:cut_flood_basalt_stairs",
+    "speleonautics:polished_cut_flood_basalt_stairs",
+    "speleonautics:cut_flood_basalt_brick_stairs",
+    "speleonautics:small_flood_basalt_brick_stairs",
+    "speleonautics:cut_flood_basalt_wall",
+    "speleonautics:polished_cut_flood_basalt_wall",
+    "speleonautics:cut_flood_basalt_brick_wall",
+    "speleonautics:small_flood_basalt_brick_wall"
+  ]
+}

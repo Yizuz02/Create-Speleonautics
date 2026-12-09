@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "speleonautics:block/rotating_nest_bearing"
+  },
+  "children": {
+    "base": {
+      "parent": "speleonautics:block/rotating_nest"
+    },
+    "platform": {
+      "parent": "speleonautics:block/rotating_nest/top",
+      "render_type": "minecraft:cutout_mipped"
+    }
+  },
+  "item_render_order": ["base", "platform"]
+}

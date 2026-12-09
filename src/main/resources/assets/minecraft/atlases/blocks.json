@@ -1,0 +1,184 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "create:block/palettes/stone_types/cut/dripstone_cut",
+        "create:block/palettes/stone_types/polished/dripstone_cut_polished",
+        "create:block/palettes/stone_types/slab/dripstone_cut_slab",
+        "create:block/palettes/stone_types/brick/dripstone_cut_brick",
+        "create:block/palettes/stone_types/small_brick/dripstone_cut_small_brick",
+        "create:block/palettes/stone_types/layered/dripstone_cut_layered",
+        "create:block/palettes/stone_types/pillar/dripstone_cut_pillar",
+        "create:block/palettes/stone_types/cap/dripstone_cut_cap",
+        "create:block/palettes/stone_types/layered/dripstone_cut_layered_connected",
+        "create:block/palettes/stone_types/pillar/dripstone_cut_pillar_connected",
+        "create:block/palettes/stone_types/cap/dripstone_cut_cap_connected"
+      ],
+      "palette_key": "speleonautics:palettes/dripstone_key",
+      "permutations": {
+        "speleonautics_limestone": "speleonautics:palettes/cavern_limestone"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "create:block/palettes/stone_types/cut/asurine_cut",
+        "create:block/palettes/stone_types/polished/asurine_cut_polished",
+        "create:block/palettes/stone_types/slab/asurine_cut_slab",
+        "create:block/palettes/stone_types/brick/asurine_cut_brick",
+        "create:block/palettes/stone_types/small_brick/asurine_cut_small_brick",
+        "create:block/palettes/stone_types/layered/asurine_cut_layered",
+        "create:block/palettes/stone_types/pillar/asurine_cut_pillar",
+        "create:block/palettes/stone_types/cap/asurine_cut_cap",
+        "create:block/palettes/stone_types/layered/asurine_cut_layered_connected",
+        "create:block/palettes/stone_types/pillar/asurine_cut_pillar_connected",
+        "create:block/palettes/stone_types/cap/asurine_cut_cap_connected"
+      ],
+      "palette_key": "speleonautics:palettes/asurine_key",
+      "permutations": {
+        "speleonautics_galena": "speleonautics:palettes/galena"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "create:block/palettes/stone_types/cut/andesite_cut",
+        "create:block/palettes/stone_types/polished/andesite_cut_polished",
+        "create:block/palettes/stone_types/slab/andesite_cut_slab",
+        "create:block/palettes/stone_types/brick/andesite_cut_brick",
+        "create:block/palettes/stone_types/small_brick/andesite_cut_small_brick",
+        "create:block/palettes/stone_types/layered/andesite_cut_layered",
+        "create:block/palettes/stone_types/pillar/andesite_cut_pillar",
+        "create:block/palettes/stone_types/cap/andesite_cut_cap",
+        "create:block/palettes/stone_types/layered/andesite_cut_layered_connected",
+        "create:block/palettes/stone_types/pillar/andesite_cut_pillar_connected",
+        "create:block/palettes/stone_types/cap/andesite_cut_cap_connected"
+      ],
+      "palette_key": "speleonautics:palettes/andesite_key",
+      "permutations": {
+        "speleonautics_packed_galena": "speleonautics:palettes/packed_galena"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "create:block/palettes/stone_types/cut/scorchia_cut",
+        "create:block/palettes/stone_types/polished/scorchia_cut_polished",
+        "create:block/palettes/stone_types/slab/scorchia_cut_slab",
+        "create:block/palettes/stone_types/brick/scorchia_cut_brick",
+        "create:block/palettes/stone_types/small_brick/scorchia_cut_small_brick",
+        "create:block/palettes/stone_types/layered/scorchia_cut_layered",
+        "create:block/palettes/stone_types/pillar/scorchia_cut_pillar",
+        "create:block/palettes/stone_types/cap/scorchia_cut_cap",
+        "create:block/palettes/stone_types/layered/scorchia_cut_layered_connected",
+        "create:block/palettes/stone_types/pillar/scorchia_cut_pillar_connected",
+        "create:block/palettes/stone_types/cap/scorchia_cut_cap_connected"
+      ],
+      "palette_key": "speleonautics:palettes/scorchia_key",
+      "permutations": {
+        "speleonautics_flood_basalt": "speleonautics:palettes/flood_basalt"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "create:block/palettes/stone_types/cut/veridium_cut",
+        "create:block/palettes/stone_types/polished/veridium_cut_polished",
+        "create:block/palettes/stone_types/slab/veridium_cut_slab",
+        "create:block/palettes/stone_types/brick/veridium_cut_brick",
+        "create:block/palettes/stone_types/small_brick/veridium_cut_small_brick",
+        "create:block/palettes/stone_types/layered/veridium_cut_layered",
+        "create:block/palettes/stone_types/pillar/veridium_cut_pillar",
+        "create:block/palettes/stone_types/cap/veridium_cut_cap",
+        "create:block/palettes/stone_types/layered/veridium_cut_layered_connected",
+        "create:block/palettes/stone_types/pillar/veridium_cut_pillar_connected",
+        "create:block/palettes/stone_types/cap/veridium_cut_cap_connected"
+      ],
+      "palette_key": "speleonautics:palettes/veridium_key",
+      "permutations": {
+        "speleonautics_radrock": "speleonautics:palettes/radrock"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "create:block/palettes/stone_types/cut/deepslate_cut",
+        "create:block/palettes/stone_types/polished/deepslate_cut_polished",
+        "create:block/palettes/stone_types/slab/deepslate_cut_slab",
+        "create:block/palettes/stone_types/brick/deepslate_cut_brick",
+        "create:block/palettes/stone_types/small_brick/deepslate_cut_small_brick",
+        "create:block/palettes/stone_types/layered/deepslate_cut_layered",
+        "create:block/palettes/stone_types/pillar/deepslate_cut_pillar",
+        "create:block/palettes/stone_types/cap/deepslate_cut_cap",
+        "create:block/palettes/stone_types/layered/deepslate_cut_layered_connected",
+        "create:block/palettes/stone_types/pillar/deepslate_cut_pillar_connected",
+        "create:block/palettes/stone_types/cap/deepslate_cut_cap_connected"
+      ],
+      "palette_key": "speleonautics:palettes/deepslate_key",
+      "permutations": {
+        "speleonautics_abyssmarine": "speleonautics:palettes/abyssmarine"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "create:block/palettes/stone_types/cut/ochrum_cut",
+        "create:block/palettes/stone_types/polished/ochrum_cut_polished",
+        "create:block/palettes/stone_types/slab/ochrum_cut_slab",
+        "create:block/palettes/stone_types/brick/ochrum_cut_brick",
+        "create:block/palettes/stone_types/small_brick/ochrum_cut_small_brick",
+        "create:block/palettes/stone_types/layered/ochrum_cut_layered",
+        "create:block/palettes/stone_types/pillar/ochrum_cut_pillar",
+        "create:block/palettes/stone_types/cap/ochrum_cut_cap",
+        "create:block/palettes/stone_types/layered/ochrum_cut_layered_connected",
+        "create:block/palettes/stone_types/pillar/ochrum_cut_pillar_connected",
+        "create:block/palettes/stone_types/cap/ochrum_cut_cap_connected"
+      ],
+      "palette_key": "speleonautics:palettes/ochrum_key",
+      "permutations": {
+        "speleonautics_guanostone": "speleonautics:palettes/guanostone"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "create:block/palettes/stone_types/cut/granite_cut",
+        "create:block/palettes/stone_types/polished/granite_cut_polished",
+        "create:block/palettes/stone_types/slab/granite_cut_slab",
+        "create:block/palettes/stone_types/brick/granite_cut_brick",
+        "create:block/palettes/stone_types/small_brick/granite_cut_small_brick",
+        "create:block/palettes/stone_types/layered/granite_cut_layered",
+        "create:block/palettes/stone_types/pillar/granite_cut_pillar",
+        "create:block/palettes/stone_types/cap/granite_cut_cap",
+        "create:block/palettes/stone_types/layered/granite_cut_layered_connected",
+        "create:block/palettes/stone_types/pillar/granite_cut_pillar_connected",
+        "create:block/palettes/stone_types/cap/granite_cut_cap_connected"
+      ],
+      "palette_key": "speleonautics:palettes/granite_key",
+      "permutations": {
+        "speleonautics_coprolith": "speleonautics:palettes/coprolith"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "create:block/palettes/stone_types/cut/scoria_cut",
+        "create:block/palettes/stone_types/polished/scoria_cut_polished",
+        "create:block/palettes/stone_types/slab/scoria_cut_slab",
+        "create:block/palettes/stone_types/brick/scoria_cut_brick",
+        "create:block/palettes/stone_types/small_brick/scoria_cut_small_brick",
+        "create:block/palettes/stone_types/layered/scoria_cut_layered",
+        "create:block/palettes/stone_types/pillar/scoria_cut_pillar",
+        "create:block/palettes/stone_types/cap/scoria_cut_cap",
+        "create:block/palettes/stone_types/layered/scoria_cut_layered_connected",
+        "create:block/palettes/stone_types/pillar/scoria_cut_pillar_connected",
+        "create:block/palettes/stone_types/cap/scoria_cut_cap_connected"
+      ],
+      "palette_key": "speleonautics:palettes/scoria_key",
+      "permutations": {
+        "speleonautics_porous_coprolith": "speleonautics:palettes/porous_coprolith"
+      }
+    }
+  ]
+}

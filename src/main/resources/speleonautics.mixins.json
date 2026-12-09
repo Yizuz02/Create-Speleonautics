@@ -7,15 +7,20 @@
   "mixins": [
     "FrogportCatchMixin",
     "HarnessCarrierMixin",
+    "IncubatorBlockChangeMixin",
+    "IncubatorEggRandomTickMixin",
     "HarnessDismountMixin",
     "HarnessPanelBoundsMixin",
     "HarnessSubLevelCollisionMixin",
     "HarnessTrackingMixin",
     "HarnessRiddenMovementMixin",
     "HarnessVehiclePacketMixin",
-    "SableBlockPhysicsMixin"
+    "SableBlockPhysicsMixin",
+    "SubterranodonThrusterMixin"
   ],
   "client": [
+    "CreativeItemPickerMenuAccessor",
+    "CreativeCaveSectionsMixin",
     "FrogportRendererMixin",
     "FrogportVisualMixin",
     "HarnessRiddenRenderMixin",

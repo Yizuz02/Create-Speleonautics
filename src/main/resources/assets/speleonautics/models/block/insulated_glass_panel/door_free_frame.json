@@ -1,0 +1,46 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout_mipped",
+	"textures": {
+		"border": "speleonautics:block/insulated_glass_panel_door",
+		"particle": "speleonautics:block/insulated_glass_panel_edge",
+		"edge": "speleonautics:block/insulated_glass_panel_edge"
+	},
+	"elements": [
+		{
+			"name": "Pressed copper leaf",
+			"from": [0, 0, 0],
+			"to": [16, 8, 3],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, -0.125, -1]},
+			"faces": {
+				"north": {"uv": [0, 8, 16, 16], "texture": "#border"},
+				"south": {"uv": [0, 8, 16, 16], "texture": "#border"},
+				"down": {"uv": [13, 16, 16, 0], "rotation": 90, "texture": "#edge"}
+			}
+		},
+		{
+			"name": "Left stile",
+			"from": [0, 0, 0],
+			"to": [2, 8, 3],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, -0.125, -1]},
+			"faces": {
+				"east": {"uv": [16, 8.125, 13, 16], "texture": "#edge"},
+				"west": {"uv": [13, 8.125, 16, 16], "texture": "#edge"},
+				"up": {"uv": [0, 4, 2, 7], "texture": "#edge"}
+			}
+		},
+		{
+			"name": "Right stile",
+			"from": [14, 0, 0],
+			"to": [16, 8, 3],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, -0.125, -1]},
+			"faces": {
+				"east": {"uv": [0, 8, 3, 15.875], "texture": "#edge"},
+				"west": {"uv": [0, 8, 3, 15.875], "texture": "#edge"},
+				"up": {"uv": [0, 5, 2, 8], "texture": "#edge"}
+			}
+		}
+	]
+}

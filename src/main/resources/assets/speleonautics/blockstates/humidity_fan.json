@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "speleonautics:block/humidity_fan/placed",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "speleonautics:block/humidity_fan/placed",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "speleonautics:block/humidity_fan/placed",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "speleonautics:block/humidity_fan/placed",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

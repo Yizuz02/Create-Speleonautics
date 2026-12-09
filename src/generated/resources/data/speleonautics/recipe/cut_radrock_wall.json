@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "speleonautics:cut_radrock"
+    }
+  },
+  "result": {
+    "id": "speleonautics:cut_radrock_wall",
+    "count": 6
+  }
+}

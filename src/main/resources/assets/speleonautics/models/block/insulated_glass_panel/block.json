@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "speleonautics:block/insulated_glass_panel_edge"
+  },
+  "children": {
+    "frame": {
+      "parent": "speleonautics:block/insulated_glass_panel/frame"
+    },
+    "glass": {
+      "parent": "speleonautics:block/insulated_glass_panel/glass"
+    }
+  }
+}

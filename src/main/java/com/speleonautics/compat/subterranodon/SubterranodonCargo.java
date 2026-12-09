@@ -72,8 +72,7 @@ public final class SubterranodonCargo extends SimpleContainer {
             case GOGGLES -> isItem(stack, AVIATOR_GOGGLES);
             case BARREL -> stack.is(Items.BARREL);
             case FILTER -> stack.getItem() instanceof PrimordialFilter;
-            default -> stack.is(Items.TNT) || isItem(stack, NUCLEAR_BOMB) || PackageItem.isPackage(stack)
-                    || ProjectilePayload.of(stack) != null;
+            default -> isBomb(stack) || PackageItem.isPackage(stack);
         };
     }
 
@@ -99,6 +98,19 @@ public final class SubterranodonCargo extends SimpleContainer {
             }
         }
         return -1;
+    }
+
+    int bombSlot() {
+        for (int slot = FIRST_PAYLOAD; slot < FILTER; slot++) {
+            if (isBomb(getItem(slot))) {
+                return slot;
+            }
+        }
+        return -1;
+    }
+
+    private static boolean isBomb(ItemStack stack) {
+        return stack.is(Items.TNT) || isItem(stack, NUCLEAR_BOMB) || ProjectilePayload.of(stack) != null;
     }
 
     public static boolean isPayload(int slot) {

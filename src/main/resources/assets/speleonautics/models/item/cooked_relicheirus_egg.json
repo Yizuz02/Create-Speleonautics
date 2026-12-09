@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "speleonautics:item/cooked_relicheirus_egg"
+  },
+  "credit": "Alex's Caves egg art by Alexthe668 and Noonyeyz. Adapted from Alex's Caves Neo 2.0.4."
+}

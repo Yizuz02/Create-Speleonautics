@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "speleonautics:cut_packed_galena"
+    }
+  },
+  "result": {
+    "id": "speleonautics:cut_packed_galena_wall",
+    "count": 6
+  }
+}

@@ -1,1 +1,8 @@
-{"parent":"minecraft:block/cube_all","textures":{"all":"speleonautics:block/harness_panel"}}
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "speleonautics:block/harness_panel",
+    "top": "speleonautics:block/harness_panel_surface",
+    "bottom": "speleonautics:block/harness_panel_surface"
+  }
+}

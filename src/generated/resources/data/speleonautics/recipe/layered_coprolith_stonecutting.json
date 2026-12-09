@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "speleonautics:stone_types/coprolith"
+  },
+  "result": {
+    "id": "speleonautics:layered_coprolith",
+    "count": 1
+  }
+}

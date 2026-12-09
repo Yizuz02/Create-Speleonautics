@@ -21,6 +21,17 @@ public final class ModItems {
 
     public static final DeferredHolder<Item, PrimordialFilter> PRIMORDIAL_FILTER = ITEMS.register(
             "primordial_filter", () -> new PrimordialFilter(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, ThrusterHarnessItem> THRUSTER_HARNESS = ITEMS.register(
+            ModBlocks.THRUSTER_HARNESS.getId().getPath(),
+            () -> new ThrusterHarnessItem(ModBlocks.THRUSTER_HARNESS.get(), new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> INSULATING_RESIN = ITEMS.register(
+            "insulating_resin", () -> new Item(new Item.Properties()));
+
+    static {
+        for (var block : ModBlocks.CAVE_STONE_BLOCKS) {
+            ITEMS.register(block.getId().getPath(), () -> new BlockItem(block.get(), new Item.Properties()));
+        }
+    }
 
     private ModItems() {
     }

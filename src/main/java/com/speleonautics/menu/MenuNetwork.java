@@ -2,6 +2,8 @@ package com.speleonautics.menu;
 
 import com.speleonautics.Speleonautics;
 import com.speleonautics.compat.harness.HarnessEquipHandler;
+import com.speleonautics.compat.subterranodon.SubterranodonDropPayload;
+import com.speleonautics.compat.subterranodon.ThrusterInputPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -17,6 +19,9 @@ public final class MenuNetwork {
     @SubscribeEvent
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
+        registrar.playToServer(ThrusterInputPayload.TYPE, ThrusterInputPayload.STREAM_CODEC, ThrusterInputPayload::handle);
+        registrar.playToServer(SubterranodonDropPayload.TYPE, SubterranodonDropPayload.STREAM_CODEC,
+                SubterranodonDropPayload::handle);
         registrar.playToServer(OpenTremorsaurusMenuPayload.TYPE, OpenTremorsaurusMenuPayload.STREAM_CODEC,
                 (payload, context) -> {
                     if (!(context.player() instanceof ServerPlayer player)) {

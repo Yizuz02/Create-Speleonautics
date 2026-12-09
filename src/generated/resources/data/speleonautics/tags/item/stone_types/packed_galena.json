@@ -1,0 +1,19 @@
+{
+  "values": [
+    "alexscaves:packed_galena",
+    "speleonautics:cut_packed_galena",
+    "speleonautics:polished_cut_packed_galena",
+    "speleonautics:cut_packed_galena_bricks",
+    "speleonautics:small_packed_galena_bricks",
+    "speleonautics:layered_packed_galena",
+    "speleonautics:cut_packed_galena_pillar",
+    "speleonautics:cut_packed_galena_stairs",
+    "speleonautics:polished_cut_packed_galena_stairs",
+    "speleonautics:cut_packed_galena_brick_stairs",
+    "speleonautics:small_packed_galena_brick_stairs",
+    "speleonautics:cut_packed_galena_wall",
+    "speleonautics:polished_cut_packed_galena_wall",
+    "speleonautics:cut_packed_galena_brick_wall",
+    "speleonautics:small_packed_galena_brick_wall"
+  ]
+}

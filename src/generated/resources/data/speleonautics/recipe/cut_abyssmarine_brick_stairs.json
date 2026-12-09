@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "X  ",
+    "XX ",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "speleonautics:cut_abyssmarine_bricks"
+    }
+  },
+  "result": {
+    "id": "speleonautics:cut_abyssmarine_brick_stairs",
+    "count": 4
+  }
+}

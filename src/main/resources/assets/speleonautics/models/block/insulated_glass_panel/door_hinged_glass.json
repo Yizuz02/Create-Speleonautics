@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "speleonautics:block/insulated_glass_panel_edge",
+    "glass": "speleonautics:block/insulated_glass_panel_glass"
+  },
+  "elements": [
+    {"name": "Amber glass", "from": [0, 8, 1.5], "to": [16, 16, 1.5], "faces": {"north": {"texture": "#glass", "uv": [0, 0, 16, 8]}, "south": {"texture": "#glass", "uv": [0, 0, 16, 8]}}}
+  ]
+}

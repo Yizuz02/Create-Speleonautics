@@ -1,0 +1,21 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout_mipped",
+	"textures": {
+		"border": "speleonautics:block/insulated_glass_panel_frame",
+		"particle": "speleonautics:block/insulated_glass_panel_edge"
+	},
+	"elements": [
+		{
+			"name": "Copper frame",
+			"from": [0, 0, 0],
+			"to": [16, 16, 3],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#border"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#border"}
+			}
+		}
+	]
+}

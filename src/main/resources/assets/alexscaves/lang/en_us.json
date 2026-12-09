@@ -1,0 +1,19 @@
+{
+  "block.alexscaves.limestone": "Cavern Limestone",
+  "block.alexscaves.limestone_stairs": "Cavern Limestone Stairs",
+  "block.alexscaves.limestone_slab": "Cavern Limestone Slab",
+  "block.alexscaves.limestone_wall": "Cavern Limestone Wall",
+  "block.alexscaves.limestone_pillar": "Cavern Limestone Pillar",
+  "block.alexscaves.limestone_chiseled": "Chiseled Cavern Limestone",
+  "block.alexscaves.smooth_limestone": "Smooth Cavern Limestone",
+  "block.alexscaves.smooth_limestone_stairs": "Smooth Cavern Limestone Stairs",
+  "block.alexscaves.smooth_limestone_slab": "Smooth Cavern Limestone Slab",
+  "block.alexscaves.smooth_limestone_wall": "Smooth Cavern Limestone Wall",
+  "item.alexscaves.limestone_spear": "Cavern Limestone Spear",
+  "item.alexscaves.limestone_spear_inventory": "Cavern Limestone Spear",
+  "entity.alexscaves.limestone_spear": "Cavern Limestone Spear",
+  "advancements.alexscaves.limestone.desc": "Obtain Cavern Limestone",
+  "advancements.alexscaves.cave_painting.desc": "Create a Cave Painting by using Charcoal on Smooth Cavern Limestone",
+  "alexscaves.sound.subtitle.limestone_spear_throw": "Cavern Limestone Spear chucked",
+  "alexscaves.sound.subtitle.limestone_spear_hit": "Cavern Limestone Spear stabs"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "speleonautics:cut_guanostone"
+    }
+  },
+  "result": {
+    "id": "speleonautics:cut_guanostone_slab",
+    "count": 6
+  }
+}

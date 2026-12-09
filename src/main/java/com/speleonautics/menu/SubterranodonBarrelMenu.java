@@ -2,7 +2,10 @@ package com.speleonautics.menu;
 
 import com.speleonautics.compat.subterranodon.SubterranodonCargo;
 import com.speleonautics.compat.subterranodon.SubterranodonEvents;
+import com.speleonautics.compat.subterranodon.ThrusterFlight;
+import com.speleonautics.items.ModItems;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -10,11 +13,14 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.ticks.ContainerSingleItem;
 import org.jetbrains.annotations.Nullable;
 
 public final class SubterranodonBarrelMenu extends AbstractContainerMenu {
     public static final int CYCLE_MODE = 0;
     public static final int DISPATCH = 1;
+    public static final int HARNESS = SubterranodonCargo.SIZE;
+    private static final int FIRST_PLAYER_SLOT = HARNESS + 1;
     private final @Nullable TamableAnimal bird;
     private final SubterranodonCargo cargo;
     private final DataSlot repeat = DataSlot.standalone();
@@ -36,6 +42,17 @@ public final class SubterranodonBarrelMenu extends AbstractContainerMenu {
             addCargoSlot(SubterranodonCargo.FIRST_PAYLOAD + slot, 114 + slot * 18, 22);
         }
         addCargoSlot(SubterranodonCargo.FILTER, 76, 22);
+        addSlot(new Slot(bird == null ? new SimpleContainer(1) : new HarnessContainer(bird), 0, 44, 22) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return stack.is(ModItems.THRUSTER_HARNESS.get());
+            }
+
+            @Override
+            public int getMaxStackSize() {
+                return 1;
+            }
+        });
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
                 addSlot(new Slot(inventory, 9 + row * 9 + column, 8 + column * 18, 76 + row * 18));
@@ -101,8 +118,11 @@ public final class SubterranodonBarrelMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return this.bird == null || (this.bird.isAlive() && this.bird.isOwnedBy(player)
-                && this.bird.distanceToSqr(player) <= 64);
+        return this.bird == null || canAccess(this.bird, player);
+    }
+
+    private static boolean canAccess(TamableAnimal bird, Player player) {
+        return bird.isAlive() && bird.isOwnedBy(player) && bird.distanceToSqr(player) <= 64;
     }
 
     @Override
@@ -113,11 +133,15 @@ public final class SubterranodonBarrelMenu extends AbstractContainerMenu {
         }
         ItemStack stack = slot.getItem();
         ItemStack original = stack.copy();
-        if (index < SubterranodonCargo.SIZE) {
-            if (!moveItemStackTo(stack, SubterranodonCargo.SIZE, this.slots.size(), true)) {
+        if (index == HARNESS) {
+            // Move a detached stack so the equipment changes only after the transfer succeeds.
+            stack = stack.copy();
+        }
+        if (index < FIRST_PLAYER_SLOT) {
+            if (!moveItemStackTo(stack, FIRST_PLAYER_SLOT, this.slots.size(), true)) {
                 return ItemStack.EMPTY;
             }
-        } else if (!moveItemStackTo(stack, 0, SubterranodonCargo.SIZE, false)) {
+        } else if (!moveItemStackTo(stack, 0, FIRST_PLAYER_SLOT, false)) {
             return ItemStack.EMPTY;
         }
         if (stack.isEmpty()) {
@@ -126,5 +150,37 @@ public final class SubterranodonBarrelMenu extends AbstractContainerMenu {
             slot.setChanged();
         }
         return original;
+    }
+
+    private record HarnessContainer(TamableAnimal bird) implements ContainerSingleItem {
+        @Override
+        public ItemStack getTheItem() {
+            return ThrusterFlight.harness(this.bird);
+        }
+
+        @Override
+        public void setTheItem(ItemStack stack) {
+            ThrusterFlight.setHarness(this.bird, stack);
+        }
+
+        @Override
+        public ItemStack splitTheItem(int amount) {
+            if (amount <= 0) {
+                return ItemStack.EMPTY;
+            }
+            ItemStack stack = getTheItem().copy();
+            setTheItem(ItemStack.EMPTY);
+            return stack;
+        }
+
+        @Override
+        public void setChanged() {
+            // Replacing the attachment synchronizes the equipment change.
+        }
+
+        @Override
+        public boolean stillValid(Player player) {
+            return canAccess(this.bird, player);
+        }
     }
 }

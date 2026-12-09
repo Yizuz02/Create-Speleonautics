@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "speleonautics:stone_types/guanostone"
+  },
+  "result": {
+    "id": "speleonautics:polished_cut_guanostone",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "speleonautics:cut_flood_basalt"
+    }
+  },
+  "result": {
+    "id": "speleonautics:cut_flood_basalt_slab",
+    "count": 6
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "speleonautics:small_coprolith_bricks"
+    }
+  },
+  "result": {
+    "id": "speleonautics:small_coprolith_brick_wall",
+    "count": 6
+  }
+}

@@ -3,8 +3,6 @@ package com.speleonautics.compat.harness;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.speleonautics.Speleonautics;
-import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
@@ -17,18 +15,14 @@ import net.minecraft.world.entity.LivingEntity;
 public class TremorsaurusHarnessLayer extends RenderLayer<LivingEntity, net.minecraft.client.model.EntityModel<LivingEntity>> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
             Speleonautics.MOD_ID, "textures/entity/tremorsaurus_harness.png");
-    public static final ModelLayerLocation LAYER = new ModelLayerLocation(
-            ResourceLocation.fromNamespaceAndPath(Speleonautics.MOD_ID, "tremorsaurus_harness"), "main");
-    private final ModelPart overlay;
     private final Field bodyField;
     private final Method bodyTransform;
     private final boolean transformAvailable;
     private boolean warned;
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    public TremorsaurusHarnessLayer(RenderLayerParent<?, ?> parent, ModelPart overlay) {
+    public TremorsaurusHarnessLayer(RenderLayerParent<?, ?> parent) {
         super((RenderLayerParent) parent);
-        this.overlay = overlay.getChild("overlay");
         Field resolvedBodyField = null;
         Method resolvedBodyTransform = null;
         boolean resolved = false;
@@ -66,8 +60,7 @@ public class TremorsaurusHarnessLayer extends RenderLayer<LivingEntity, net.mine
             Object body = this.bodyField.get(this.getParentModel());
             this.bodyTransform.invoke(body, poseStack);
             VertexConsumer consumer = buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
-            this.overlay.render(poseStack, consumer, packedLight,
-                    net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+            TremorsaurusHarnessModel.render(poseStack.last(), consumer, packedLight);
         } catch (ReflectiveOperationException exception) {
             if (!this.warned) {
                 this.warned = true;

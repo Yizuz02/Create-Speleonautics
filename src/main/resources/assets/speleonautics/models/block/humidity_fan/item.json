@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "speleonautics:block/humidity_fan_side"
+  },
+  "children": {
+    "housing": {
+      "parent": "speleonautics:block/humidity_fan/block",
+      "transform": { "rotation": { "x": -90 }, "origin": "center" }
+    },
+    "propeller": {
+      "parent": "create:block/encased_fan/propeller",
+      "textures": { "particle": "create:block/fan_blades" }
+    },
+    "shaft": { "parent": "create:block/shaft_half" },
+    "windows": {
+      "parent": "speleonautics:block/humidity_fan/windows",
+      "transform": { "rotation": { "x": -90 }, "origin": "center" }
+    }
+  },
+  "item_render_order": ["housing", "propeller", "shaft", "windows"]
+}

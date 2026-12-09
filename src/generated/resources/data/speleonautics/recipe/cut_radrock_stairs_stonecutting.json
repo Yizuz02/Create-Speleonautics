@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "speleonautics:stone_types/radrock"
+  },
+  "result": {
+    "id": "speleonautics:cut_radrock_stairs",
+    "count": 1
+  }
+}

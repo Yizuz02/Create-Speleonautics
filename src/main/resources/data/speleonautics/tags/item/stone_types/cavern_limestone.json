@@ -1,0 +1,19 @@
+{
+  "values": [
+    "alexscaves:limestone",
+    "speleonautics:cut_limestone",
+    "speleonautics:polished_cut_limestone",
+    "speleonautics:cut_limestone_bricks",
+    "speleonautics:small_limestone_bricks",
+    "speleonautics:layered_limestone",
+    "speleonautics:cut_limestone_pillar",
+    "speleonautics:cut_limestone_stairs",
+    "speleonautics:polished_cut_limestone_stairs",
+    "speleonautics:cut_limestone_brick_stairs",
+    "speleonautics:small_limestone_brick_stairs",
+    "speleonautics:cut_limestone_wall",
+    "speleonautics:polished_cut_limestone_wall",
+    "speleonautics:cut_limestone_brick_wall",
+    "speleonautics:small_limestone_brick_wall"
+  ]
+}

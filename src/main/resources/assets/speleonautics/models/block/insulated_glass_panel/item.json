@@ -1,0 +1,64 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "speleonautics:block/insulated_glass_panel_edge"
+  },
+  "display": {
+    "gui": {
+      "rotation": [30, 135, 0],
+      "scale": [0.625, 0.625, 0.625]
+    }
+  },
+  "children": {
+    "frame": {
+      "parent": "speleonautics:block/insulated_glass_panel/frame",
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0.4375
+        ],
+        "scale": [
+          1,
+          1,
+          0.6666667
+        ],
+        "origin": "corner"
+      }
+    },
+    "edges": {
+      "parent": "speleonautics:block/insulated_glass_panel/edges",
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0.4375
+        ],
+        "scale": [
+          1,
+          1,
+          0.6666667
+        ],
+        "origin": "corner"
+      }
+    },
+    "glass": {
+      "parent": "speleonautics:block/insulated_glass_panel/glass",
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0.4375
+        ],
+        "scale": [
+          1,
+          1,
+          0.6666667
+        ],
+        "origin": "corner"
+      }
+    }
+  },
+  "item_render_order": ["frame", "edges", "glass"]
+}

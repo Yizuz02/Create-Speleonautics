@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "F",
+    "C",
+    "S"
+  ],
+  "key": {
+    "F": {
+      "item": "alexscaves:fern_thatch"
+    },
+    "C": {
+      "item": "speleonautics:incubator_casing"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "speleonautics:rotating_nest",
+    "count": 1
+  }
+}

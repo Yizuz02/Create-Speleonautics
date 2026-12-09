@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " S ",
+    "LCT",
+    " P "
+  ],
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "L": {
+      "item": "create:fluid_pipe"
+    },
+    "C": {
+      "item": "speleonautics:incubator_casing"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "P": {
+      "item": "create:propeller"
+    }
+  },
+  "result": {
+    "id": "speleonautics:humidity_fan",
+    "count": 1
+  }
+}

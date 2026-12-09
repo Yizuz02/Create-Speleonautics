@@ -1,0 +1,71 @@
+{
+	"format_version": "26.3",
+	"credit": "Alex's Caves egg art by Alexthe668 and Noonyeyz. Adapted from Alex's Caves Neo 2.0.4.",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"3": "speleonautics:block/egg/cooked_atlatitan_egg_interior",
+		"4": "speleonautics:block/egg/cooked_yolk",
+		"particle": "speleonautics:block/egg/cooked_atlatitan_egg_side",
+		"side": "speleonautics:block/egg/cooked_atlatitan_egg_side",
+		"bottom": "speleonautics:block/egg/cooked_atlatitan_egg_bottom",
+		"top": "speleonautics:block/egg/cooked_atlatitan_egg_top"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 0],
+			"to": [0, 14, 16],
+			"faces": {
+				"east": {"uv": [16, 1, 0, 16], "texture": "#3"},
+				"west": {"uv": [0, 1, 16, 16], "texture": "#side"},
+				"down": {"uv": [16, 0, 0, 16], "texture": "#bottom"}
+			}
+		},
+{
+			"from": [0, 0, 16],
+			"to": [16, 14, 16],
+			"faces": {
+				"north": {"uv": [16, 1, 0, 16], "texture": "#3"},
+				"south": {"uv": [0, 1, 16, 16], "texture": "#side"}
+			}
+		},
+{
+			"from": [16, 0, 0],
+			"to": [16, 14, 16],
+			"faces": {
+				"west": {"uv": [16, 1, 0, 16], "texture": "#3"},
+				"east": {"uv": [0, 1, 16, 16], "texture": "#side"}
+			}
+		},
+		{
+			"from": [0, 0, 0],
+			"to": [16, 10, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 7, 8]},
+			"faces": {
+				"up": {"uv": [16, 16, 0, 0], "texture": "#top"},
+				"down": {"uv": [16, 0, 0, 16], "texture": "#bottom"}
+			}
+		},
+{
+			"from": [0, 0, 0],
+			"to": [16, 14, 0],
+			"faces": {
+				"south": {"uv": [16, 1, 0, 16], "texture": "#3"},
+				"north": {"uv": [0, 1, 16, 16], "texture": "#side"}
+			}
+		},
+		{
+			"from": [6, 10, 6],
+			"to": [10, 12, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 10, 7]},
+			"faces": {
+				"north": {"uv": [0, 4, 4, 6], "texture": "#4"},
+				"east": {"uv": [0, 4, 4, 6], "texture": "#4"},
+				"south": {"uv": [0, 4, 4, 6], "texture": "#4"},
+				"west": {"uv": [0, 4, 4, 6], "texture": "#4"},
+				"up": {"uv": [0, 0, 4, 4], "texture": "#4"},
+				"down": {"uv": [0, 0, 4, 4], "texture": "#4"}
+			}
+		}
+	]
+}

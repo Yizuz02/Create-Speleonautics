@@ -43,6 +43,11 @@ public final class SubterranodonBarrelScreen extends AbstractContainerScreen<Sub
         if (!this.menu.getSlot(SubterranodonCargo.FILTER).hasItem()) {
             graphics.drawString(this.font, "◇", this.leftPos + 81, this.topPos + 26, 0xffe6d4a2, false);
         }
+        var harnessSlot = this.menu.getSlot(SubterranodonBarrelMenu.HARNESS);
+        if (!harnessSlot.hasItem()) {
+            graphics.drawString(this.font, "◇", this.leftPos + harnessSlot.x + 5, this.topPos + harnessSlot.y + 4,
+                    0xffe6d4a2, false);
+        }
     }
 
     @Override
@@ -55,6 +60,10 @@ public final class SubterranodonBarrelScreen extends AbstractContainerScreen<Sub
         var filterSlot = this.menu.getSlot(SubterranodonCargo.FILTER);
         if (!filterSlot.hasItem() && isHovering(filterSlot.x, filterSlot.y, 16, 16, mouseX, mouseY)) {
             graphics.renderTooltip(this.font, Component.translatable("item.speleonautics.primordial_filter"), mouseX, mouseY);
+        }
+        var harnessSlot = this.menu.getSlot(SubterranodonBarrelMenu.HARNESS);
+        if (!harnessSlot.hasItem() && isHovering(harnessSlot.x, harnessSlot.y, 16, 16, mouseX, mouseY)) {
+            graphics.renderTooltip(this.font, Component.translatable("block.speleonautics.thruster_harness"), mouseX, mouseY);
         }
     }
 }

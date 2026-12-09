@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "speleonautics:polished_cut_radrock_slab"
+    },
+    {
+      "item": "speleonautics:polished_cut_radrock_slab"
+    }
+  ],
+  "result": {
+    "id": "speleonautics:polished_cut_radrock"
+  }
+}

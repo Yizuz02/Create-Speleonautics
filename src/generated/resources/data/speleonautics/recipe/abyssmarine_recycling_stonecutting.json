@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "speleonautics:stone_types/abyssmarine"
+  },
+  "result": {
+    "id": "alexscaves:abyssmarine",
+    "count": 1
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "south",
+        "access_panel": "false"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/block",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "access_panel": "false"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/edges"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "access_panel": "true",
+        "open": "false"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/door_closed"
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "access_panel": "true",
+        "open": "true"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/door_retracted"
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "access_panel": "false"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/block",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "access_panel": "false"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/edges",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "access_panel": "true",
+        "open": "false"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/door_closed",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "access_panel": "true",
+        "open": "true"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/door_retracted",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "access_panel": "false"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/block",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "access_panel": "false"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/edges",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "access_panel": "true",
+        "open": "false"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/door_closed",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "access_panel": "true",
+        "open": "true"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/door_retracted",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "access_panel": "false"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/block",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "access_panel": "false"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/edges",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "access_panel": "true",
+        "open": "false"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/door_closed",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "access_panel": "true",
+        "open": "true"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/door_retracted",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "access_panel": "false"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/block",
+        "x": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "access_panel": "false"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/edges",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "access_panel": "true",
+        "open": "false"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/door_closed",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "access_panel": "true",
+        "open": "true"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/door_retracted",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "access_panel": "false"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/block",
+        "x": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "access_panel": "false"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/edges",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "access_panel": "true",
+        "open": "false"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/door_closed",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "access_panel": "true",
+        "open": "true"
+      },
+      "apply": {
+        "model": "speleonautics:block/insulated_glass_panel/door_retracted",
+        "x": 270
+      }
+    }
+  ]
+}

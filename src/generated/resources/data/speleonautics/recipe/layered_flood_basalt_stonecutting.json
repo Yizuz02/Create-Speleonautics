@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "speleonautics:stone_types/flood_basalt"
+  },
+  "result": {
+    "id": "speleonautics:layered_flood_basalt",
+    "count": 1
+  }
+}

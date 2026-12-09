@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "speleonautics:polished_cut_packed_galena"
+    }
+  },
+  "result": {
+    "id": "speleonautics:polished_cut_packed_galena_slab",
+    "count": 6
+  }
+}

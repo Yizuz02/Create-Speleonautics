@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "speleonautics:stone_types/packed_galena"
+  },
+  "result": {
+    "id": "speleonautics:cut_packed_galena_brick_stairs",
+    "count": 1
+  }
+}

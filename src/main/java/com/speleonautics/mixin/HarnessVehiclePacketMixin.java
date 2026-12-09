@@ -1,6 +1,8 @@
 package com.speleonautics.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.speleonautics.compat.harness.HarnessSubLevelManager;
+import com.speleonautics.compat.subterranodon.ThrusterFlight;
 import net.minecraft.network.protocol.game.ClientboundMoveVehiclePacket;
 import net.minecraft.network.protocol.game.ServerboundMoveVehiclePacket;
 import net.minecraft.server.level.ServerPlayer;
@@ -28,6 +30,14 @@ public abstract class HarnessVehiclePacketMixin {
     @Shadow
     private static double clampVertical(double value) {
         throw new AssertionError();
+    }
+
+    @ModifyExpressionValue(method = "handleMoveVehicle", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/Entity;isNoGravity()Z"))
+    private boolean speleonautics$acceptFueledAscent(boolean noGravity) {
+        // The server has already charged the harness for the lift.
+        return noGravity || this.player.getRootVehicle() instanceof ThrusterFlight.PoweredAscent mount
+                && mount.speleonautics$isPoweredAscent(this.player);
     }
 
     @Inject(method = "handleMoveVehicle", at = @At(value = "INVOKE",

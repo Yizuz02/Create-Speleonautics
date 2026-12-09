@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "speleonautics:cut_abyssmarine"
+    }
+  },
+  "result": {
+    "id": "speleonautics:cut_abyssmarine_slab",
+    "count": 6
+  }
+}

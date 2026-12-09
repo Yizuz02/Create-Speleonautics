@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "speleonautics:cut_flood_basalt_brick_slab"
+    },
+    {
+      "item": "speleonautics:cut_flood_basalt_brick_slab"
+    }
+  ],
+  "result": {
+    "id": "speleonautics:cut_flood_basalt_bricks"
+  }
+}

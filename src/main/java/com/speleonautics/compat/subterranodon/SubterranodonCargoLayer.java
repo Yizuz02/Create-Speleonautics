@@ -3,6 +3,7 @@ package com.speleonautics.compat.subterranodon;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.speleonautics.Speleonautics;
+import com.speleonautics.blocks.ModBlocks;
 import com.speleonautics.entities.ModAttachments;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -20,11 +21,11 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BarrelBlock;
+import net.minecraft.world.level.block.Blocks;
 
 final class SubterranodonCargoLayer extends RenderLayer<LivingEntity, EntityModel<LivingEntity>> {
     static final ModelLayerLocation LAYER = new ModelLayerLocation(
@@ -66,18 +67,28 @@ final class SubterranodonCargoLayer extends RenderLayer<LivingEntity, EntityMode
     @Override
     public void render(PoseStack poses, MultiBufferSource buffers, int light, LivingEntity bird, float limbSwing,
             float limbSwingAmount, float partialTick, float age, float yaw, float pitch) {
-        if (this.unavailable || !bird.hasData(ModAttachments.SUBTERRANODON_CARGO)) {
+        if (this.unavailable) {
             return;
         }
-        SubterranodonCargo cargo = bird.getData(ModAttachments.SUBTERRANODON_CARGO);
-        boolean goggles = !cargo.getItem(SubterranodonCargo.GOGGLES).isEmpty();
-        boolean barrel = !cargo.getItem(SubterranodonCargo.BARREL).isEmpty();
-        if (!goggles && !barrel) {
+        SubterranodonCargo cargo = bird.hasData(ModAttachments.SUBTERRANODON_CARGO)
+                ? bird.getData(ModAttachments.SUBTERRANODON_CARGO) : null;
+        boolean goggles = cargo != null && !cargo.getItem(SubterranodonCargo.GOGGLES).isEmpty();
+        boolean barrel = cargo != null && !cargo.getItem(SubterranodonCargo.BARREL).isEmpty();
+        boolean harness = !ThrusterFlight.harness(bird).isEmpty();
+        if (!goggles && !barrel && !harness) {
             return;
         }
         poses.pushPose();
         try {
-            this.applyAnimation.invoke(this.body, poses);
+            PoseStack bodyPose = new PoseStack();
+            this.applyAnimation.invoke(this.body, bodyPose);
+            poses.mulPose(bodyPose.last().pose());
+            if (harness) {
+                if (ThrusterFlight.output(bird).active()) {
+                    ThrusterClientEffects.updateBodyPose(bird, bodyPose.last().pose());
+                }
+                renderHarness(poses, buffers, light);
+            }
             if (barrel) {
                 poses.pushPose();
                 try {
@@ -112,6 +123,21 @@ final class SubterranodonCargoLayer extends RenderLayer<LivingEntity, EntityMode
         } catch (ReflectiveOperationException exception) {
             this.unavailable = true;
             Speleonautics.LOGGER.error("[Subterranodon] Could not animate cargo equipment", exception);
+        } finally {
+            poses.popPose();
+        }
+    }
+
+    private static void renderHarness(PoseStack poses, MultiBufferSource buffers, int light) {
+        poses.pushPose();
+        try {
+            var mount = ThrusterExhaust.HARNESS_MOUNT;
+            poses.translate(mount.x, mount.y, mount.z);
+            poses.mulPose(Axis.ZP.rotationDegrees(180));
+            poses.translate(-0.5, -0.5, -0.5);
+            var state = ModBlocks.THRUSTER_HARNESS.get().defaultBlockState();
+            Minecraft.getInstance().getBlockRenderer().renderSingleBlock(state,
+                    poses, buffers, light, OverlayTexture.NO_OVERLAY);
         } finally {
             poses.popPose();
         }

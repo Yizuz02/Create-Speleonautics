@@ -14,9 +14,9 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 public final class PrimordialFilterMenu extends AbstractContainerMenu {
-    public static final int INVENTORY_X = 36;
-    public static final int INVENTORY_Y = 134;
-    public static final int HOTBAR_Y = 192;
+    public static final int INVENTORY_X = 15;
+    public static final int INVENTORY_Y = 138;
+    public static final int HOTBAR_Y = INVENTORY_Y + 58;
     public static final int TOGGLE_TRAIT = 10;
     public static final int TOGGLE_ANY = 20;
     public static final int CLEAR_TRAITS = 21;

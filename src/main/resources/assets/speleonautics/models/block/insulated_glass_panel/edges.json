@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "particle": "speleonautics:block/insulated_glass_panel_edge",
+    "edge": "speleonautics:block/insulated_glass_panel_edge"
+  },
+  "elements": [
+    {
+      "name": "Copper edges",
+      "from": [0, 0, 0],
+      "to": [16, 16, 3],
+      "faces": {
+        "east": {"uv": [0, 0, 3, 16], "texture": "#edge", "cullface": "east"},
+        "west": {"uv": [13, 0, 16, 16], "texture": "#edge", "cullface": "west"},
+        "up": {"uv": [0, 0, 3, 16], "rotation": 90, "texture": "#edge", "cullface": "up"},
+        "down": {"uv": [13, 0, 16, 16], "rotation": 90, "texture": "#edge", "cullface": "down"}
+      }
+    }
+  ]
+}

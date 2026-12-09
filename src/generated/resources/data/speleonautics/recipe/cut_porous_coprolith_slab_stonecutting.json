@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "speleonautics:stone_types/porous_coprolith"
+  },
+  "result": {
+    "id": "speleonautics:cut_porous_coprolith_slab",
+    "count": 2
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "X  ",
+    "XX ",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "speleonautics:polished_cut_coprolith"
+    }
+  },
+  "result": {
+    "id": "speleonautics:polished_cut_coprolith_stairs",
+    "count": 4
+  }
+}

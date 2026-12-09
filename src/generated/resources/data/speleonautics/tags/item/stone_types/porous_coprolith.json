@@ -1,0 +1,19 @@
+{
+  "values": [
+    "alexscaves:porous_coprolith",
+    "speleonautics:cut_porous_coprolith",
+    "speleonautics:polished_cut_porous_coprolith",
+    "speleonautics:cut_porous_coprolith_bricks",
+    "speleonautics:small_porous_coprolith_bricks",
+    "speleonautics:layered_porous_coprolith",
+    "speleonautics:cut_porous_coprolith_pillar",
+    "speleonautics:cut_porous_coprolith_stairs",
+    "speleonautics:polished_cut_porous_coprolith_stairs",
+    "speleonautics:cut_porous_coprolith_brick_stairs",
+    "speleonautics:small_porous_coprolith_brick_stairs",
+    "speleonautics:cut_porous_coprolith_wall",
+    "speleonautics:polished_cut_porous_coprolith_wall",
+    "speleonautics:cut_porous_coprolith_brick_wall",
+    "speleonautics:small_porous_coprolith_brick_wall"
+  ]
+}

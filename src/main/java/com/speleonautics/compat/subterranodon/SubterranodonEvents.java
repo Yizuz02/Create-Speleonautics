@@ -51,6 +51,11 @@ public final class SubterranodonEvents {
             return;
         }
         var player = event.getEntity();
+        if (ThrusterHarnessInteraction.handle(event, bird)) {
+            event.setCancellationResult(InteractionResult.sidedSuccess(bird.level().isClientSide));
+            event.setCanceled(true);
+            return;
+        }
         var cargo = SubterranodonCargo.of(bird);
         ItemStack held = event.getItemStack();
         int equipSlot = SubterranodonCargo.accepts(SubterranodonCargo.GOGGLES, held) ? SubterranodonCargo.GOGGLES
@@ -70,7 +75,7 @@ public final class SubterranodonEvents {
         }
         if (event.getHand() == InteractionHand.MAIN_HAND && (held.isEmpty() || held.getItem() instanceof PrimordialFilter)
                 && player.isShiftKeyDown()
-                && !cargo.getItem(SubterranodonCargo.BARREL).isEmpty()) {
+                && (!cargo.getItem(SubterranodonCargo.BARREL).isEmpty() || !ThrusterFlight.harness(bird).isEmpty())) {
             event.setCancellationResult(InteractionResult.sidedSuccess(bird.level().isClientSide));
             event.setCanceled(true);
             if (player instanceof ServerPlayer serverPlayer) {
@@ -140,11 +145,18 @@ public final class SubterranodonEvents {
     @SubscribeEvent
     public static void onDrops(LivingDropsEvent event) {
         var bird = event.getEntity();
-        if (!SubterranodonCargo.isSubterranodon(bird) || !bird.hasData(ModAttachments.SUBTERRANODON_CARGO)) {
+        if (!SubterranodonCargo.isSubterranodon(bird)) {
             return;
         }
-        for (ItemStack stack : SubterranodonCargo.of(bird).removeAllItems()) {
-            event.getDrops().add(new ItemEntity(bird.level(), bird.getX(), bird.getY(), bird.getZ(), stack));
+        if (bird.hasData(ModAttachments.SUBTERRANODON_CARGO)) {
+            for (ItemStack stack : SubterranodonCargo.of(bird).removeAllItems()) {
+                event.getDrops().add(new ItemEntity(bird.level(), bird.getX(), bird.getY(), bird.getZ(), stack));
+            }
+        }
+        ItemStack harness = ThrusterFlight.harness(bird);
+        if (!harness.isEmpty()) {
+            event.getDrops().add(new ItemEntity(bird.level(), bird.getX(), bird.getY(), bird.getZ(), harness.copy()));
+            ThrusterFlight.setHarness(bird, ItemStack.EMPTY);
         }
     }
 

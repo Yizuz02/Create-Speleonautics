@@ -96,10 +96,17 @@ config="speleonautics.mixins.json"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
+    modId="create"
+    type="required"
+    versionRange="[6.0.10,7)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
     modId="alexscaves"
     type="required"
     versionRange="[2.0,)"
-    ordering="NONE"
+    ordering="AFTER"
     side="BOTH"
 
 [[dependencies.${mod_id}]]

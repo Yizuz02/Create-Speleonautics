@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "speleonautics:stone_types/cavern_limestone"
+  },
+  "result": {
+    "id": "speleonautics:layered_limestone",
+    "count": 1
+  }
+}

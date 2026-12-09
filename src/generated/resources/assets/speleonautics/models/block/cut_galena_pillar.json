@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "create:block/palettes/stone_types/cap/asurine_cut_cap_speleonautics_galena",
+    "side": "create:block/palettes/stone_types/pillar/asurine_cut_pillar_speleonautics_galena"
+  }
+}

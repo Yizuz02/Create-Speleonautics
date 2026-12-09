@@ -1,0 +1,24 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "speleonautics:block/insulated_glass_panel_edge"
+  },
+  "children": {
+    "mount": {
+      "parent": "speleonautics:block/insulated_glass_panel/door_mount"
+    },
+    "hinged_frame": {
+      "parent": "speleonautics:block/insulated_glass_panel/door_hinged_frame"
+    },
+    "free_frame": {
+      "parent": "speleonautics:block/insulated_glass_panel/door_free_frame"
+    },
+    "hinged_glass": {
+      "parent": "speleonautics:block/insulated_glass_panel/door_hinged_glass"
+    },
+    "free_glass": {
+      "parent": "speleonautics:block/insulated_glass_panel/door_free_glass"
+    }
+  }
+}
