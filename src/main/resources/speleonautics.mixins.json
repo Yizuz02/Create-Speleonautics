@@ -31,6 +31,7 @@
   "client": [
     "CreativeItemPickerMenuAccessor",
     "CreativeCaveSectionsMixin",
+    "PonderCameraPanMixin",
     "ReinforcedBeltPreviewMixin",
     "ReinforcedBeltRendererMixin",
     "ReinforcedBeltSlicerClientMixin",

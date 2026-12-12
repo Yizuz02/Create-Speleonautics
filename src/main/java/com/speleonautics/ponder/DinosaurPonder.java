@@ -125,12 +125,13 @@ final class DinosaurPonder {
         BlockPos pump = tank.south(2);
         BlockPos harness = pump.south(2);
         BlockPos pumpCog = pump.west();
-        BlockPos motor = pumpCog.west().north(2);
+        BlockPos driveShaft = pumpCog.west().north(2);
         var fluidLine = select.fromTo(tank, harness.north());
-        var drive = select.fromTo(motor, pumpCog.west()).add(select.position(pumpCog));
+        var driveLine = select.fromTo(driveShaft, pumpCog.west());
         var harnessSection = select.position(harness);
-        var poweredPump = select.position(pump).add(select.fromTo(motor, pumpCog.west()));
         var drivenCog = select.position(pumpCog);
+        var drive = driveLine.add(drivenCog);
+        var poweredPump = driveLine.add(select.position(pump));
         var emptyHarness = ModItems.THRUSTER_HARNESS.get().getDefaultInstance();
         int capacity = ThrusterHarnessItem.CAPACITY;
         var fullTank = new FluidStack(Fluids.LAVA, capacity);
