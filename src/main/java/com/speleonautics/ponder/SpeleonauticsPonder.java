@@ -1,6 +1,5 @@
 package com.speleonautics.ponder;
 
-import com.simibubi.create.foundation.item.ItemDescription;
 import com.simibubi.create.foundation.item.KineticStats;
 import com.simibubi.create.foundation.item.TooltipModifier;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
@@ -10,7 +9,6 @@ import com.speleonautics.blocks.ModBlocks;
 import com.speleonautics.incubator.IncubatorContent;
 import com.speleonautics.incubator.client.IncubatorPonder;
 import com.speleonautics.items.ModItems;
-import net.createmod.catnip.lang.FontHelper;
 import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
@@ -33,8 +31,6 @@ public final class SpeleonauticsPonder implements PonderPlugin {
         event.enqueueWork(() -> {
             PonderIndex.addPlugin(new SpeleonauticsPonder());
             ReinforcedBeltSprites.register();
-            var connector = ModItems.REINFORCED_BELT_CONNECTOR.get();
-            TooltipModifier.REGISTRY.register(connector, new ItemDescription.Modifier(connector, FontHelper.Palette.STANDARD_CREATE));
             var nest = IncubatorContent.NEST.get();
             var fan = IncubatorContent.FAN.get();
             TooltipModifier.REGISTRY.register(nest.asItem(), new KineticStats(nest));
