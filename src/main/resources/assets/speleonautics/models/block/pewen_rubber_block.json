@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "speleonautics:block/pewen_rubber_block"
+  }
+}

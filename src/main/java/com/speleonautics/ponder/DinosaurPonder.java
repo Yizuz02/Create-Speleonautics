@@ -2,15 +2,18 @@ package com.speleonautics.ponder;
 
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
+import com.speleonautics.compat.harness.HarnessTorsoPose;
 import com.speleonautics.entities.HarnessEquipmentAccess;
 import com.speleonautics.entities.ModAttachments;
 import com.speleonautics.items.ModItems;
 import com.speleonautics.items.ThrusterHarnessItem;
+import java.util.List;
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.element.ElementLink;
 import net.createmod.ponder.api.element.EntityElement;
 import net.createmod.ponder.api.element.TextElementBuilder;
+import net.createmod.ponder.api.element.WorldSectionElement;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createmod.ponder.foundation.PonderScene;
@@ -45,6 +48,7 @@ final class DinosaurPonder {
         Vec3 start = new Vec3(3.5, 1, 4.5);
         Vec3 travel = new Vec3(2, 0, 0);
         BlockPos deckCenter = new BlockPos(3, 4, 4);
+        Vec3 deckOffset = tremorsaurusDeckOffset(start, EAST, deckCenter);
         var scene = begin(builder, TREMORSAURUS, "Carrying a Build on a Tremorsaurus", 0.65F);
         var dinosaur = dinosaur(scene, "tremorsaurus", start, EAST);
         var harness = ModItems.TREMORSAURUS_HARNESS.get().getDefaultInstance();
@@ -56,7 +60,8 @@ final class DinosaurPonder {
         scene.world().modifyEntity(dinosaur, entity -> HarnessEquipmentAccess.set(entity, harness));
         var deck = util.select().fromTo(deckCenter.offset(-1, 0, -1), deckCenter.offset(1, 0, 1))
                 .substract(util.select().position(deckCenter.east()));
-        var platform = scene.world().showIndependentSection(deck, Direction.DOWN);
+        var platform = scene.world().showIndependentSection(deck, Direction.UP);
+        scene.world().moveSection(platform, deckOffset, 0);
         scene.idle(23);
         caption(scene, 60, "The harness unfolds into a platform.");
         scene.idle(70);
@@ -65,16 +70,20 @@ final class DinosaurPonder {
 
         BlockPos cargo = deckCenter.above();
         var cargoSelection = util.select().position(cargo);
-        scene.world().showSectionAndMerge(cargoSelection, Direction.DOWN, platform);
+        scene.world().showSectionAndMerge(cargoSelection, Direction.UP, platform);
         caption(scene, 75, "Build on the Harness Panels to carry your blocks.")
                 .attachKeyFrame();
         scene.idle(25);
-        scene.world().moveSection(platform, travel, 35);
-        move(scene, dinosaur, start, start.add(travel), 35);
+        move(scene, dinosaur, start, start.add(travel), 35, List.of(platform), deckOffset);
         scene.idle(65);
         caption(scene, 65, "Take the harness off through the dinosaur’s equipment menu.");
         scene.idle(68);
         scene.markAsFinished();
+    }
+
+    static Vec3 tremorsaurusDeckOffset(Vec3 feet, float yaw, BlockPos deckCenter) {
+        return HarnessTorsoPose.STANDING.deck(feet, yaw, 1).origin()
+                .subtract(Vec3.atBottomCenterOf(deckCenter.above()));
     }
 
     static void thrusterHarness(SceneBuilder builder, SceneBuildingUtil util) {
@@ -227,12 +236,21 @@ final class DinosaurPonder {
     }
 
     static void move(SceneBuilder scene, ElementLink<EntityElement> link, Vec3 start, Vec3 end, int ticks) {
+        move(scene, link, start, end, ticks, List.of(), Vec3.ZERO);
+    }
+
+    static void move(SceneBuilder scene, ElementLink<EntityElement> link, Vec3 start, Vec3 end, int ticks,
+            List<ElementLink<WorldSectionElement>> sections, Vec3 initialOffset) {
         scene.addInstruction(new TickingInstruction(false, ticks) {
             @Override
             public void tick(PonderScene ponder) {
                 super.tick(ponder);
                 double t = (double) (totalTicks - remainingTicks) / totalTicks;
                 Vec3 position = start.lerp(end, t * t * (3 - 2 * t));
+                Vec3 offset = initialOffset.add(position.subtract(start));
+                for (var section : sections) {
+                    ponder.resolveOptional(section).ifPresent(element -> element.setAnimatedOffset(offset, false));
+                }
                 ponder.resolveOptional(link).ifPresent(element -> element.ifPresent(entity -> {
                     entity.setOldPosAndRot();
                     entity.setPos(position);

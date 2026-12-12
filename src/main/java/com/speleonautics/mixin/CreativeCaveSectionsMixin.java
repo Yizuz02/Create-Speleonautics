@@ -3,15 +3,11 @@ package com.speleonautics.mixin;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.speleonautics.Speleonautics;
 import com.speleonautics.blocks.Cave;
-import com.speleonautics.blocks.ModBlocks;
 import com.speleonautics.items.ModCreativeTabs;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.EnumMap;
-import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Map;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
@@ -21,7 +17,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -37,10 +32,7 @@ public abstract class CreativeCaveSectionsMixin extends AbstractContainerScreen<
     @Shadow private float scrollOffs;
 
     @Unique private static final int SPELEONAUTICS_COLUMNS = 9;
-    @Unique private static final int SPELEONAUTICS_VISIBLE_ROWS = 5;
     @Unique private static final int SPELEONAUTICS_ROW_HEIGHT = 18;
-    @Unique private final Map<Cave, Integer> speleonautics$headerRows = new EnumMap<>(Cave.class);
-    @Unique private final Map<Cave, Boolean> speleonautics$emptySections = new EnumMap<>(Cave.class);
 
     protected CreativeCaveSectionsMixin(CreativeModeInventoryScreen.ItemPickerMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -63,63 +55,27 @@ public abstract class CreativeCaveSectionsMixin extends AbstractContainerScreen<
             return items;
         }
 
-        Map<Item, Cave> stoneCaves = new IdentityHashMap<>();
-        Map<Cave, List<ItemStack>> sections = new EnumMap<>(Cave.class);
-        for (Cave cave : Cave.values()) {
-            sections.put(cave, new ArrayList<>());
-            for (var block : ModBlocks.caveStoneBlocks(cave)) {
-                stoneCaves.put(block.get().asItem(), cave);
-            }
-        }
-        for (ItemStack stack : items) {
-            Cave cave = stoneCaves.getOrDefault(stack.getItem(), Cave.PRIMORDIAL_CAVES);
-            sections.get(cave).add(stack);
-        }
-
-        this.speleonautics$headerRows.clear();
-        this.speleonautics$emptySections.clear();
-        List<ItemStack> grid = new ArrayList<>();
-        for (Cave cave : Cave.values()) {
-            List<ItemStack> caveItems = sections.get(cave);
-            this.speleonautics$headerRows.put(cave, grid.size() / SPELEONAUTICS_COLUMNS);
-            this.speleonautics$emptySections.put(cave, caveItems.isEmpty());
-            grid.addAll(Collections.nCopies(SPELEONAUTICS_COLUMNS, ItemStack.EMPTY));
-            grid.addAll(caveItems);
-            int padding = Math.floorMod(-caveItems.size(), SPELEONAUTICS_COLUMNS);
-            grid.addAll(Collections.nCopies(padding, ItemStack.EMPTY));
-        }
+        List<ItemStack> grid = new ArrayList<>(SPELEONAUTICS_COLUMNS + items.size());
+        grid.addAll(Collections.nCopies(SPELEONAUTICS_COLUMNS, ItemStack.EMPTY));
+        grid.addAll(items);
         return grid;
     }
 
     @Inject(method = "renderBg", at = @At("TAIL"))
     private void speleonautics$drawCaveHeaders(GuiGraphics graphics, float partialTick, int mouseX, int mouseY,
             CallbackInfo callback) {
-        if (selectedTab != ModCreativeTabs.SPELEONAUTICS.get()) {
+        if (selectedTab != ModCreativeTabs.SPELEONAUTICS.get() || speleonautics$firstRow() != 0) {
             return;
         }
-        int firstRow = speleonautics$firstRow();
         int x = this.leftPos + 8;
+        int y = this.topPos + 17;
         int width = SPELEONAUTICS_COLUMNS * SPELEONAUTICS_ROW_HEIGHT;
-        for (var header : this.speleonautics$headerRows.entrySet()) {
-            int visibleRow = header.getValue() - firstRow;
-            if (visibleRow < 0 || visibleRow >= SPELEONAUTICS_VISIBLE_ROWS) {
-                continue;
-            }
-            Cave cave = header.getKey();
-            int y = this.topPos + 17 + visibleRow * SPELEONAUTICS_ROW_HEIGHT;
-            ResourceLocation sprite = ResourceLocation.fromNamespaceAndPath(Speleonautics.MOD_ID,
-                    "creative_sections/" + cave.id());
-            graphics.blitSprite(sprite, x, y, width, SPELEONAUTICS_ROW_HEIGHT);
-            Component title = Component.translatable("biome.alexscaves." + cave.id());
-            graphics.drawString(this.font, title, x + 6, y + 5, 0xfff7f2e4, true);
-            if (this.speleonautics$emptySections.get(cave)) {
-                Component empty = Component.translatable("gui.speleonautics.creative_section.empty");
-                int emptyX = x + width - this.font.width(empty) - 6;
-                if (emptyX > x + 12 + this.font.width(title)) {
-                    graphics.drawString(this.font, empty, emptyX, y + 5, 0xffded3e0, true);
-                }
-            }
-        }
+        String caveId = Cave.PRIMORDIAL_CAVES.id();
+        ResourceLocation sprite = ResourceLocation.fromNamespaceAndPath(Speleonautics.MOD_ID,
+                "creative_sections/" + caveId);
+        graphics.blitSprite(sprite, x, y, width, SPELEONAUTICS_ROW_HEIGHT);
+        Component title = Component.translatable("biome.alexscaves." + caveId);
+        graphics.drawString(this.font, title, x + 6, y + 5, 0xfff7f2e4, true);
     }
 
     @Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
@@ -139,8 +95,8 @@ public abstract class CreativeCaveSectionsMixin extends AbstractContainerScreen<
     @Unique
     private boolean speleonautics$isHeaderSlot(Slot slot) {
         return selectedTab == ModCreativeTabs.SPELEONAUTICS.get()
-                && slot.index >= 0 && slot.index < SPELEONAUTICS_COLUMNS * SPELEONAUTICS_VISIBLE_ROWS
-                && this.speleonautics$headerRows.containsValue(speleonautics$firstRow() + slot.index / SPELEONAUTICS_COLUMNS);
+                && slot.index >= 0 && slot.index < SPELEONAUTICS_COLUMNS
+                && speleonautics$firstRow() == 0;
     }
 
     @Unique

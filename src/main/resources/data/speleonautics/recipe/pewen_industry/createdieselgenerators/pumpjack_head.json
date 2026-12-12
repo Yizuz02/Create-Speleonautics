@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createdieselgenerators"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "createdieselgenerators:pumpjack_head"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    "AA AA",
+    "ZZRZZ",
+    "AA AA"
+  ],
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "Z": {
+      "tag": "c:ingots/zinc"
+    },
+    "R": {
+      "item": "speleonautics:pewen_rubber"
+    }
+  },
+  "result": {
+    "id": "createdieselgenerators:pumpjack_head",
+    "count": 2
+  },
+  "accept_mirrored": true
+}

@@ -1,6 +1,7 @@
 package com.speleonautics.entities;
 
 import com.speleonautics.Speleonautics;
+import com.speleonautics.compat.harness.HarnessTorsoPose;
 import com.speleonautics.compat.subterranodon.PackageDeliveryAnimation;
 import com.speleonautics.compat.subterranodon.SubterranodonCargo;
 import com.speleonautics.compat.subterranodon.ThrusterFlight;
@@ -19,6 +20,10 @@ public final class ModAttachments {
                     .serialize(HarnessEquipment.CODEC)
                     .sync(HarnessEquipment.STREAM_CODEC)
                     .build());
+
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<HarnessTorsoPose.Sample>> HARNESS_TORSO_POSE =
+            ATTACHMENTS.register("harness_torso_pose", () -> AttachmentType.builder(() -> HarnessTorsoPose.Sample.DEFAULT)
+                    .serialize(HarnessTorsoPose.Sample.CODEC).sync(HarnessTorsoPose.Sample.STREAM_CODEC).build());
 
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<SubterranodonCargo>> SUBTERRANODON_CARGO =
             ATTACHMENTS.register("subterranodon_cargo", () -> AttachmentType.builder(SubterranodonCargo::new)

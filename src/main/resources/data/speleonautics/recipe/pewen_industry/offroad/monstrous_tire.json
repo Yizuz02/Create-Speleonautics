@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "offroad"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "offroad:monstrous_tire"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RSR"
+  ],
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "R": {
+      "item": "speleonautics:pewen_rubber_block"
+    }
+  },
+  "result": {
+    "id": "offroad:monstrous_tire",
+    "count": 1
+  }
+}

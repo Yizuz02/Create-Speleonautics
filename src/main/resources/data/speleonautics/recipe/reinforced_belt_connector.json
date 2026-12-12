@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    "NNN",
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "item": "speleonautics:pewen_rubber"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "id": "speleonautics:reinforced_belt_connector",
+    "count": 1
+  }
+}

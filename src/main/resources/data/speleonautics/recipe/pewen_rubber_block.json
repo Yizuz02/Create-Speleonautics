@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RRR",
+    "RRR",
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "item": "speleonautics:pewen_rubber"
+    }
+  },
+  "result": {
+    "id": "speleonautics:pewen_rubber_block",
+    "count": 1
+  }
+}

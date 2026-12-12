@@ -14,6 +14,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -77,6 +78,14 @@ public final class IncubatorContent {
         DISPLAYS.register(bus);
         bus.addListener(IncubatorContent::registerCapabilities);
         bus.addListener(IncubatorContent::setup);
+    }
+
+    public static void addCreativeItems(CreativeModeTab.Output output) {
+        output.accept(CASING.get());
+        output.accept(PANEL.get());
+        output.accept(NEST.get());
+        output.accept(FAN.get());
+        COOKED.values().forEach(block -> output.accept(block.get()));
     }
 
     private static void registerItem(DeferredHolder<Block, Block> block) {

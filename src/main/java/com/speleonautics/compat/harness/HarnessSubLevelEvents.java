@@ -4,9 +4,12 @@ import com.speleonautics.Speleonautics;
 import dev.ryanhcode.sable.platform.SableEventPlatform;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
+import net.neoforged.neoforge.event.entity.EntityEvent;
+import net.neoforged.neoforge.event.entity.EntityMountEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 @EventBusSubscriber(modid = Speleonautics.MOD_ID)
@@ -28,9 +31,26 @@ public final class HarnessSubLevelEvents {
 
     @SubscribeEvent
     public static void onEntityTick(EntityTickEvent.Post event) {
-        if (event.getEntity() instanceof LivingEntity dinosaur && dinosaur.level() instanceof ServerLevel level
-                && HarnessEquipHandler.isTremorsaurus(dinosaur)) {
-            HarnessSubLevelManager.tick(level, dinosaur);
+        if (event.getEntity() instanceof LivingEntity dinosaur && HarnessEquipHandler.isTremorsaurus(dinosaur)) {
+            if (dinosaur.level() instanceof ServerLevel level) {
+                HarnessSubLevelManager.tick(level, dinosaur);
+            } else if (dinosaur.level().isClientSide) {
+                HarnessSeatedCollision.refresh(dinosaur);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onSize(EntityEvent.Size event) {
+        HarnessSeatedCollision.onSize(event);
+    }
+
+    @SubscribeEvent
+    public static void onMount(EntityMountEvent event) {
+        if (event.isMounting() && event.getEntityMounting() instanceof Player
+                && event.getEntityBeingMounted() instanceof LivingEntity dinosaur
+                && HarnessEquipHandler.isTremorsaurus(dinosaur) && !HarnessSubLevelManager.canMount(dinosaur)) {
+            event.setCanceled(true);
         }
     }
 }

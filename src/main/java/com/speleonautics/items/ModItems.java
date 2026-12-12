@@ -2,6 +2,7 @@ package com.speleonautics.items;
 
 import com.speleonautics.Speleonautics;
 import com.speleonautics.blocks.ModBlocks;
+import com.speleonautics.belt.ReinforcedBeltConnectorItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -26,6 +27,13 @@ public final class ModItems {
             () -> new ThrusterHarnessItem(ModBlocks.THRUSTER_HARNESS.get(), new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> INSULATING_RESIN = ITEMS.register(
             "insulating_resin", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PEWEN_RUBBER = ITEMS.register(
+            "pewen_rubber", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, BlockItem> PEWEN_RUBBER_BLOCK = ITEMS.register(
+            ModBlocks.PEWEN_RUBBER_BLOCK.getId().getPath(),
+            () -> new BlockItem(ModBlocks.PEWEN_RUBBER_BLOCK.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, ReinforcedBeltConnectorItem> REINFORCED_BELT_CONNECTOR = ITEMS.register(
+            "reinforced_belt_connector", () -> new ReinforcedBeltConnectorItem(new Item.Properties()));
 
     static {
         for (var block : ModBlocks.CAVE_STONE_BLOCKS) {

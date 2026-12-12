@@ -1,8 +1,10 @@
 package com.speleonautics.mixin;
 
 import com.speleonautics.compat.harness.HarnessPortalTransfer;
+import com.speleonautics.compat.harness.HarnessSeatedCollision;
 import com.speleonautics.compat.harness.HarnessSubLevelManager;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
@@ -16,6 +18,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class HarnessCarrierMixin {
     @Unique
     private HarnessPortalTransfer speleonautics$harnessTransfer;
+
+    @Inject(method = "fudgePositionAfterSizeChange", at = @At("HEAD"), cancellable = true)
+    private void speleonautics$keepHarnessFeetInPlace(EntityDimensions previous, CallbackInfoReturnable<Boolean> callback) {
+        if (HarnessSeatedCollision.isControlledRefresh((Entity) (Object) this)) {
+            callback.setReturnValue(true);
+        }
+    }
 
     @Inject(method = "collide", at = @At("RETURN"), cancellable = true)
     private void speleonautics$limitHarnessMovement(Vec3 requested, CallbackInfoReturnable<Vec3> callback) {

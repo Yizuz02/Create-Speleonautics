@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AA",
+    "R "
+  ],
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "R": {
+      "item": "speleonautics:pewen_rubber"
+    }
+  },
+  "result": {
+    "id": "create:andesite_tunnel",
+    "count": 2
+  }
+}

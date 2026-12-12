@@ -1,13 +1,16 @@
 package com.speleonautics.ponder;
 
+import com.simibubi.create.foundation.item.ItemDescription;
 import com.simibubi.create.foundation.item.KineticStats;
 import com.simibubi.create.foundation.item.TooltipModifier;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
 import com.speleonautics.Speleonautics;
+import com.speleonautics.belt.client.ReinforcedBeltSprites;
 import com.speleonautics.blocks.ModBlocks;
 import com.speleonautics.incubator.IncubatorContent;
 import com.speleonautics.incubator.client.IncubatorPonder;
 import com.speleonautics.items.ModItems;
+import net.createmod.catnip.lang.FontHelper;
 import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
@@ -15,6 +18,7 @@ import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
@@ -28,6 +32,9 @@ public final class SpeleonauticsPonder implements PonderPlugin {
     public static void register(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             PonderIndex.addPlugin(new SpeleonauticsPonder());
+            ReinforcedBeltSprites.register();
+            var connector = ModItems.REINFORCED_BELT_CONNECTOR.get();
+            TooltipModifier.REGISTRY.register(connector, new ItemDescription.Modifier(connector, FontHelper.Palette.STANDARD_CREATE));
             var nest = IncubatorContent.NEST.get();
             var fan = IncubatorContent.FAN.get();
             TooltipModifier.REGISTRY.register(nest.asItem(), new KineticStats(nest));
@@ -42,11 +49,18 @@ public final class SpeleonauticsPonder implements PonderPlugin {
 
     @Override
     public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
+        helper.forComponents(ModItems.REINFORCED_BELT_CONNECTOR.getId())
+                .addStoryBoard(ReinforcedBeltPonder.SCENE, ReinforcedBeltPonder::introduction,
+                        AllCreatePonderTags.KINETIC_RELAYS, AllCreatePonderTags.LOGISTICS);
         helper.forComponents(IncubatorContent.NEST.getId(), IncubatorContent.FAN.getId(),
                 IncubatorContent.CASING.getId(), IncubatorContent.PANEL.getId())
                 .addStoryBoard(IncubatorPonder.SCENE_ID, IncubatorPonder::incubation);
-        helper.forComponents(ModItems.TREMORSAURUS_HARNESS.getId(), ModItems.HARNESS_PANEL.getId())
+        var tremorsaurus = helper.forComponents(ModItems.TREMORSAURUS_HARNESS.getId(), ModItems.HARNESS_PANEL.getId())
                 .addStoryBoard(DinosaurPonder.TREMORSAURUS, DinosaurPonder::tremorsaurusHarness);
+        if (ModList.get().isLoaded("offroad")) {
+            tremorsaurus.addStoryBoard(TremorsaurusMiningPonder.SCENE, TremorsaurusMiningPonder::mining,
+                    entry -> entry.orderAfter(DinosaurPonder.TREMORSAURUS));
+        }
         helper.addStoryBoard(ModItems.THRUSTER_HARNESS.getId(), DinosaurPonder.THRUSTERS, DinosaurPonder::thrusterHarness);
         var filter = ModItems.PRIMORDIAL_FILTER.getId();
         helper.addStoryBoard(filter, PrimordialFilterPonder.EQUIPMENT, PrimordialFilterPonder::equipment);
@@ -62,6 +76,8 @@ public final class SpeleonauticsPonder implements PonderPlugin {
 
     @Override
     public void registerTags(PonderTagRegistrationHelper<ResourceLocation> helper) {
+        helper.addToTag(AllCreatePonderTags.KINETIC_RELAYS).add(ModItems.REINFORCED_BELT_CONNECTOR.getId());
+        helper.addToTag(AllCreatePonderTags.LOGISTICS).add(ModItems.REINFORCED_BELT_CONNECTOR.getId());
         helper.registerTag(INCUBATION).addToIndex().item(IncubatorContent.NEST.get())
                 .title("Mechanical Incubation")
                 .description("Build a chamber and hatch dinosaur eggs with rotation, heat and water.").register();

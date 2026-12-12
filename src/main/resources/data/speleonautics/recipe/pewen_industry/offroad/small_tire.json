@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "offroad"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "offroad:small_tire"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SS",
+    " R"
+  ],
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "R": {
+      "item": "speleonautics:pewen_rubber"
+    }
+  },
+  "result": {
+    "id": "offroad:small_tire",
+    "count": 2
+  }
+}

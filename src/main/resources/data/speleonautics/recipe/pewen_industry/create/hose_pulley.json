@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CC",
+    " R",
+    "II"
+  ],
+  "key": {
+    "C": {
+      "item": "create:copper_casing"
+    },
+    "I": {
+      "tag": "c:plates/copper"
+    },
+    "R": {
+      "item": "speleonautics:pewen_rubber_block"
+    }
+  },
+  "result": {
+    "id": "create:hose_pulley",
+    "count": 2
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "alexscaves:pewen_sap"
+    },
+    {
+      "item": "alexscaves:pewen_sap"
+    },
+    {
+      "item": "minecraft:charcoal"
+    }
+  ],
+  "results": [
+    {
+      "id": "speleonautics:pewen_rubber",
+      "count": 4
+    }
+  ],
+  "heat_requirement": "heated"
+}

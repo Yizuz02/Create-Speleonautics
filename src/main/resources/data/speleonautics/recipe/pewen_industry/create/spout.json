@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CC",
+    " R"
+  ],
+  "key": {
+    "C": {
+      "item": "create:copper_casing"
+    },
+    "R": {
+      "item": "speleonautics:pewen_rubber"
+    }
+  },
+  "result": {
+    "id": "create:spout",
+    "count": 2
+  }
+}

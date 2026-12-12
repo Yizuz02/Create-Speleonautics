@@ -1,0 +1,25 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "alexscaves:pewen_sap"
+    },
+    {
+      "item": "alexscaves:pewen_sap"
+    },
+    {
+      "item": "minecraft:lime_dye"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 100,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:slime_ball",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "selector": "speleonautics:pewen_rubber_block",
+  "properties": {
+    "sable:friction": 1.65,
+    "sable:restitution": 0.0
+  }
+}

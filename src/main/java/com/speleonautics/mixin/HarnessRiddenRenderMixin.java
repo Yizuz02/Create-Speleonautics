@@ -1,7 +1,9 @@
 package com.speleonautics.mixin;
 
 import com.speleonautics.compat.harness.HarnessEquipHandler;
+import com.speleonautics.compat.harness.HarnessSeatedCollision;
 import com.speleonautics.compat.harness.HarnessSubLevelManager;
+import com.speleonautics.compat.harness.HarnessTorsoRenderer;
 import dev.ryanhcode.sable.companion.math.Pose3d;
 import dev.ryanhcode.sable.companion.math.Pose3dc;
 import dev.ryanhcode.sable.sublevel.ClientSubLevel;
@@ -24,9 +26,12 @@ public abstract class HarnessRiddenRenderMixin {
             if (HarnessSubLevelManager.carriedSubLevel(dinosaur) == subLevel
                     && callback.getReturnValue() instanceof Pose3d renderPose) {
                 // Sable caches this pose for its renderer and client-side picking.
-                var origin = HarnessSubLevelManager.deckOrigin(dinosaur, dinosaur.getPosition(partialTick));
                 float yaw = Mth.rotLerp(partialTick, dinosaur.yRotO, dinosaur.getYRot());
-                HarnessSubLevelManager.alignPose(renderPose, subLevel, origin, yaw);
+                if (HarnessSeatedCollision.hasPose(dinosaur)) {
+                    var mount = HarnessSeatedCollision.sample(dinosaur).at(partialTick)
+                            .deck(HarnessTorsoRenderer.renderFeet(dinosaur, partialTick), yaw, dinosaur.getScale());
+                    HarnessSubLevelManager.alignPose(renderPose, subLevel, mount);
+                }
             }
         }
     }

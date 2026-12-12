@@ -24,6 +24,9 @@ public final class ModBlocks {
             DeferredRegister.create(Registries.BLOCK, Speleonautics.MOD_ID);
     public static final DeferredHolder<Block, Block> HARNESS_PANEL =
             BLOCKS.register("harness_panel", HarnessPanelBlock::new);
+    public static final DeferredHolder<Block, PewenRubberBlock> PEWEN_RUBBER_BLOCK =
+            BLOCKS.register("pewen_rubber_block", () -> new PewenRubberBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BROWN).strength(0.8F).sound(SoundType.WOOL)));
     public static final DeferredHolder<Block, ThrusterHarnessBlock> THRUSTER_HARNESS =
             BLOCKS.register("thruster_harness", ThrusterHarnessBlock::new);
     static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ThrusterHarnessBlock.StoredHarness>> THRUSTER_HARNESS_STORAGE =

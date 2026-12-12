@@ -1,6 +1,7 @@
 package com.speleonautics;
 
 import com.mojang.logging.LogUtils;
+import com.speleonautics.belt.ReinforcedBeltConfig;
 import com.speleonautics.blocks.ModBlocks;
 import com.speleonautics.blocks.ThrusterHarnessBlock;
 import com.speleonautics.entities.ModAttachments;
@@ -29,6 +30,7 @@ public class Speleonautics {
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MOD_ID);
 
     public Speleonautics(IEventBus modEventBus, ModContainer container) {
+        ReinforcedBeltConfig.register(container);
         IncubatorContent.register(modEventBus, container);
         ModEntities.ENTITY_TYPES.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);

@@ -35,13 +35,15 @@ public final class HarnessDismount {
         ServerLevel level = deck.getLevel();
         BlockPos center = deck.getPlot().getCenterBlock();
         AABB standingBounds = player.getLocalBoundsForPose(Pose.STANDING);
+        var normal = deck.logicalPose().orientation().transform(0, 1, 0, new Vector3d());
+        double rise = floorClearance(standingBounds, normal);
         Vec3 closest = null;
         double closestDistance = Double.POSITIVE_INFINITY;
         for (BlockPos panel : BlockPos.betweenClosed(center.offset(-1, 0, -1), center.offset(1, 0, 1))) {
             if (!HarnessSubLevelManager.isStarterPanel(deck, panel, level.getBlockState(panel))) {
                 continue;
             }
-            Vec3 feet = deck.logicalPose().transformPosition(Vec3.atBottomCenterOf(panel.above()));
+            Vec3 feet = deck.logicalPose().transformPosition(Vec3.atBottomCenterOf(panel.above())).add(0, rise, 0);
             double distance = player.distanceToSqr(feet);
             if (distance < closestDistance && hasRoom(level, player, standingBounds.move(feet))) {
                 closest = feet;
@@ -59,6 +61,12 @@ public final class HarnessDismount {
                     deck.getUniqueId(), player.getUUID());
         }
         return closest;
+    }
+
+    static double floorClearance(AABB passenger, Vector3d normal) {
+        // A player remains upright on an angled floor. Its uphill corners need clearance too.
+        return (Math.abs(normal.x) * passenger.getXsize() + Math.abs(normal.z) * passenger.getZsize())
+                / (2 * Math.max(0.1, normal.y)) + CONTACT_TOLERANCE;
     }
 
     private static boolean hasRoom(ServerLevel level, ServerPlayer player, AABB bounds) {

@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createdieselgenerators"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "createdieselgenerators:chemical_sprayer"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "createdieselgenerators:kelp_handle"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    "HH HH",
+    "MCRCM",
+    "P   P"
+  ],
+  "key": {
+    "H": {
+      "item": "createdieselgenerators:kelp_handle"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "C": {
+      "tag": "c:storage_blocks/copper"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "R": {
+      "item": "speleonautics:pewen_rubber"
+    }
+  },
+  "result": {
+    "id": "createdieselgenerators:chemical_sprayer",
+    "count": 2
+  },
+  "accept_mirrored": true
+}

@@ -179,6 +179,16 @@
       "permutations": {
         "speleonautics_porous_coprolith": "speleonautics:palettes/porous_coprolith"
       }
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/belt/brown_scroll",
+      "sprite": "speleonautics:block/reinforced_belt/scroll"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/belt/brown_diagonal_scroll",
+      "sprite": "speleonautics:block/reinforced_belt/diagonal_scroll"
     }
   ]
 }

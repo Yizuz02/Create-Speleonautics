@@ -20,12 +20,14 @@ import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -64,10 +66,14 @@ public final class HarnessSubLevelManager {
             return false;
         }
 
-        Vec3 origin = deckOrigin(dinosaur, dinosaur.position());
+        float yaw = heading(dinosaur);
+        float sit = HarnessSeatedCollision.hasPose(dinosaur)
+                ? HarnessSeatedCollision.sample(dinosaur).current().sit() : wantsToSit(dinosaur) ? 1 : 0;
+        HarnessTorsoPose torso = HarnessTorsoPose.target(dinosaur, sit);
+        HarnessDeckPose mount = torso.deck(dinosaur.position(), yaw, dinosaur.getScale());
         ServerSubLevel subLevel = null;
         try {
-            subLevel = allocate(container, origin);
+            subLevel = allocate(container, mount.origin());
             var plot = subLevel.getPlot();
             plot.newEmptyChunk(plot.getCenterChunk());
             BlockState panel = ModBlocks.HARNESS_PANEL.get().defaultBlockState();
@@ -82,24 +88,22 @@ public final class HarnessSubLevelManager {
                     }
                 }
             }
-            float yaw = heading(dinosaur);
-            finishPlot(container, subLevel, origin, yaw);
-            if (HarnessTerrainCollision.obstructed(level, HarnessTerrainCollision.deckShapes(subLevel),
-                    origin, yaw)) {
+            finishPlot(container, subLevel, mount);
+            if (HarnessTerrainCollision.obstructed(level, HarnessTerrainCollision.deckShapes(subLevel), mount)) {
                 Speleonautics.LOGGER.info("[Harness] Deck creation blocked by terrain for dinosaur {} at {} in {}",
                         dinosaur.getUUID(), dinosaur.position(), level.dimension().location());
                 discard(container, subLevel);
                 return false;
             }
-            bind(container, subLevel, dinosaur, origin);
+            bind(container, subLevel, dinosaur, mount, yaw, sit);
             Speleonautics.LOGGER.info("[Harness] Created 3x3 deck with seat cutout {} for dinosaur {} in {} at {} (plot {}, mass {})",
-                    subLevel.getUniqueId(), dinosaur.getUUID(), level.dimension().location(), origin,
+                    subLevel.getUniqueId(), dinosaur.getUUID(), level.dimension().location(), mount.origin(),
                     plot.getCenterBlock(), subLevel.getMassTracker().getMass());
             return true;
         } catch (RuntimeException exception) {
             discard(container, subLevel);
             Speleonautics.LOGGER.error("[Harness] Deck creation failed for dinosaur {} in {} at {}",
-                    dinosaur.getUUID(), level.dimension().location(), origin, exception);
+                    dinosaur.getUUID(), level.dimension().location(), mount.origin(), exception);
             return false;
         }
     }
@@ -110,7 +114,7 @@ public final class HarnessSubLevelManager {
         return (ServerSubLevel) container.allocateNewSubLevel(initialPose);
     }
 
-    static void finishPlot(ServerSubLevelContainer container, ServerSubLevel subLevel, Vec3 origin, float yaw) {
+    static void finishPlot(ServerSubLevelContainer container, ServerSubLevel subLevel, HarnessDeckPose mount) {
         subLevel.getPlot().updateBoundingBox();
         if (subLevel.isRemoved() || subLevel.getPlot().getBoundingBox().volume() <= 0) {
             throw new IllegalStateException("Sable removed the deck or recorded empty plot bounds");
@@ -119,13 +123,14 @@ public final class HarnessSubLevelManager {
         subLevel.buildMassTracker();
         subLevel.updateMergedMassData(1.0F);
         container.physicsSystem().getPipeline().onStatsChanged(subLevel);
-        if (!applyPose(subLevel, origin, yaw)) {
+        if (!applyPose(subLevel, mount)) {
             throw new IllegalStateException("Sable did not provide a valid deck rigid body");
         }
         subLevel.updateLastPose();
     }
 
-    static void bind(ServerSubLevelContainer container, ServerSubLevel subLevel, LivingEntity dinosaur, Vec3 origin) {
+    static void bind(ServerSubLevelContainer container, ServerSubLevel subLevel, LivingEntity dinosaur,
+            HarnessDeckPose mount, float yaw, float sit) {
         UUID carrier = dinosaur.getUUID();
         CompoundTag tag = subLevel.getUserDataTag();
         if (tag == null) {
@@ -134,10 +139,15 @@ public final class HarnessSubLevelManager {
         }
         tag.putUUID(CARRIER, carrier);
         container.addForceLoadTicket(subLevel, TICKET, carrier);
-        MOTION.put(subLevel, new Motion(origin, heading(dinosaur)));
+        var motion = new Motion(mount);
+        motion.feet = dinosaur.position();
+        motion.yaw = yaw;
+        motion.torso = HarnessTorsoPose.fromDeck(mount, motion.feet, yaw, dinosaur.getScale(), sit);
+        MOTION.put(subLevel, motion);
         HarnessEquipment current = HarnessEquipmentAccess.getData(dinosaur);
         HarnessEquipmentAccess.setStackAndSubLevel(dinosaur, current.stack(), container.getLevel().dimension(),
                 subLevel.getUniqueId());
+        HarnessSeatedCollision.sync(dinosaur, motion.torso, motion.torso);
         RETRY_AT.remove(dinosaur);
     }
 
@@ -159,6 +169,7 @@ public final class HarnessSubLevelManager {
             if (data.subLevelId() != null) {
                 release(level, dinosaur, "empty equipment");
             }
+            HarnessSeatedCollision.finishUnequipping(dinosaur);
             return;
         }
         ServerSubLevelContainer container = SubLevelContainer.getContainer(level);
@@ -179,16 +190,17 @@ public final class HarnessSubLevelManager {
             return;
         }
 
-        Vec3 origin = deckOrigin(dinosaur, dinosaur.position());
         Motion motion = MOTION.get(subLevel);
-        if (motion == null || !dinosaur.getUUID().equals(owner(subLevel))) {
+        if (motion == null || motion.feet == null || !dinosaur.getUUID().equals(owner(subLevel))) {
             if (owner(subLevel) == null) {
                 removeLegacyCorners(level, subLevel);
                 container.removeForceLoadTicket(subLevel, SubLevelLoadingTicketType.COMMAND_FORCED, Unit.INSTANCE);
             }
-            bind(container, subLevel, dinosaur, origin);
+            HarnessDeckPose saved = HarnessDeckPose.from(subLevel, subLevel.logicalPose());
+            bind(container, subLevel, dinosaur, saved, heading(dinosaur),
+                    HarnessSeatedCollision.sample(dinosaur).current().sit());
             Speleonautics.LOGGER.info("[Harness] Restored deck {} for dinosaur {} in {} at {}",
-                    subLevel.getUniqueId(), dinosaur.getUUID(), level.dimension().location(), origin);
+                    subLevel.getUniqueId(), dinosaur.getUUID(), level.dimension().location(), saved.origin());
             motion = MOTION.get(subLevel);
         }
 
@@ -201,23 +213,107 @@ public final class HarnessSubLevelManager {
             }
         }
 
+        var deck = HarnessTerrainCollision.deckShapes(subLevel);
+        Vec3 feet = dinosaur.position();
+        HarnessDeckPose translated = motion.mount.move(feet.subtract(motion.feet));
         float yaw = heading(dinosaur);
         float yawChange = Mth.wrapDegrees(yaw - motion.yaw);
         if (Math.abs(yawChange) > 0.001F) {
-            double fraction = HarnessTerrainCollision.allowedFraction(level, HarnessTerrainCollision.deckShapes(subLevel),
-                    origin, Vec3.ZERO, motion.yaw, yawChange);
-            if (fraction < 1.0) {
-                yaw = motion.yaw + yawChange * (float) fraction;
+            HarnessDeckPose turned = translated.turn(feet, yawChange);
+            var sweep = HarnessTerrainCollision.sweep(level, deck, translated, turned, null);
+            double fraction = sweep.fraction();
+            yaw = motion.yaw + yawChange * (float) fraction;
+            translated = fraction == 1 ? turned : translated.interpolate(turned, fraction);
+            if (fraction < 1) {
                 if (dinosaur.getControllingPassenger() instanceof Player) {
                     dinosaur.setYRot(yaw);
                 }
-                motion.logObstruction(level, subLevel, "turning");
+                motion.logObstruction(level, subLevel, "turning", sweep.describe(level));
             }
         }
         dinosaur.setYBodyRot(yaw);
-        motion.origin = origin;
+        motion.feet = feet;
         motion.yaw = yaw;
+        motion.mount = translated;
+        updateTorso(level, dinosaur, subLevel, deck, motion);
         updateMotion(level, subLevel, motion);
+    }
+
+    private static boolean wantsToSit(LivingEntity dinosaur) {
+        return dinosaur instanceof TamableAnimal animal && animal.isInSittingPose();
+    }
+
+    private static void updateTorso(ServerLevel level, LivingEntity dinosaur, ServerSubLevel subLevel,
+            HarnessTerrainCollision.Deck deck, Motion motion) {
+        float goal = wantsToSit(dinosaur) ? 1 : 0;
+        HarnessTorsoPose previous = HarnessTorsoPose.fromDeck(motion.mount, motion.feet, motion.yaw,
+                dinosaur.getScale(), motion.torso.sit());
+        float sit = Mth.approach(previous.sit(), goal, 0.1f);
+        if (Math.abs(goal - sit) < 1e-5f) {
+            sit = goal;
+        }
+        boolean changingSeat = sit != previous.sit();
+        if (changingSeat && motion.seatGoal != goal) {
+            if (level.getGameTime() < motion.retrySeatAt) {
+                return;
+            }
+            var seated = HarnessTorsoPose.target(dinosaur, goal);
+            HarnessDeckPose end = seated.deck(motion.feet, motion.yaw, dinosaur.getScale());
+            if (!canChangeSeat(level, dinosaur, subLevel, deck, motion, end, goal)) {
+                motion.retrySeatAt = level.getGameTime() + 5;
+                motion.alertSeatObstruction(level, dinosaur, subLevel, goal);
+                HarnessSeatedCollision.sync(dinosaur, previous, previous);
+                return;
+            }
+            motion.seatGoal = goal;
+        }
+
+        var target = HarnessTorsoPose.target(dinosaur, sit);
+        HarnessDeckPose end = target.deck(motion.feet, motion.yaw, dinosaur.getScale());
+        double fraction = HarnessTerrainCollision.allowedFraction(level, deck, motion.mount, end);
+        if (changingSeat && (fraction < 1 || !canExpand(dinosaur, subLevel, end, sit))) {
+            motion.alertSeatObstruction(level, dinosaur, subLevel, goal);
+            HarnessSeatedCollision.sync(dinosaur, previous, previous);
+            return;
+        }
+        motion.mount = fraction == 1 ? end : motion.mount.interpolate(end, fraction);
+        motion.torso = fraction == 1 ? target
+                : HarnessTorsoPose.fromDeck(motion.mount, motion.feet, motion.yaw, dinosaur.getScale(), sit);
+        if (!changingSeat) {
+            motion.seatGoal = -1;
+            motion.retrySeatAt = 0;
+        }
+        HarnessSeatedCollision.sync(dinosaur, previous, motion.torso);
+    }
+
+    private static boolean canChangeSeat(ServerLevel level, LivingEntity dinosaur, ServerSubLevel subLevel,
+            HarnessTerrainCollision.Deck deck, Motion motion, HarnessDeckPose end, float goal) {
+        return canExpand(dinosaur, subLevel, end, goal)
+                && HarnessTerrainCollision.allowedFraction(level, deck, motion.mount, end) == 1;
+    }
+
+    private static boolean canExpand(LivingEntity dinosaur, ServerSubLevel subLevel, HarnessDeckPose end, float sit) {
+        return sit >= HarnessSeatedCollision.sample(dinosaur).current().sit()
+                || HarnessSeatedCollision.hasExpansionRoom(dinosaur, sit,
+                        HarnessTerrainCollision.deckShapes(subLevel, false), end);
+    }
+
+    static boolean canMount(LivingEntity dinosaur) {
+        if (!(dinosaur.level() instanceof ServerLevel level)
+                || !(carriedSubLevel(dinosaur) instanceof ServerSubLevel deck)) {
+            return true;
+        }
+        Motion motion = MOTION.get(deck);
+        if (motion == null || motion.torso == null || motion.torso.sit() == 0) {
+            return true;
+        }
+        HarnessDeckPose end = HarnessTorsoPose.target(dinosaur, 0)
+                .deck(dinosaur.position(), heading(dinosaur), dinosaur.getScale());
+        if (canChangeSeat(level, dinosaur, deck, HarnessTerrainCollision.deckShapes(deck), motion, end, 0)) {
+            return true;
+        }
+        motion.alertSeatObstruction(level, dinosaur, deck, 0);
+        return false;
     }
 
     private static void handleMissingDeck(ServerSubLevelContainer container, LivingEntity dinosaur, HarnessEquipment data) {
@@ -287,12 +383,7 @@ public final class HarnessSubLevelManager {
             Motion motion = MOTION.get(subLevel);
             if (motion == null) {
                 // Sable can restore a force-loaded deck before its carrier's entity chunk.
-                Pose3d previous = subLevel.logicalPose();
-                BlockPos center = subLevel.getPlot().getCenterBlock();
-                Vector3d top = previous.transformPosition(
-                        new Vector3d(center.getX() + 0.5, center.getY() + 1.0, center.getZ() + 0.5));
-                float yaw = (float) -Math.toDegrees(previous.orientation().getEulerAnglesYXZ(new Vector3d()).y);
-                motion = new Motion(new Vec3(top.x, top.y, top.z), yaw);
+                motion = new Motion(HarnessDeckPose.from(subLevel, subLevel.logicalPose()));
                 MOTION.put(subLevel, motion);
                 Speleonautics.LOGGER.info("[Harness] Loaded saved deck {} in {}", subLevel.getUniqueId(),
                         level.dimension().location());
@@ -302,7 +393,7 @@ public final class HarnessSubLevelManager {
     }
 
     private static void updateMotion(ServerLevel level, ServerSubLevel subLevel, Motion motion) {
-        if (!applyPose(subLevel, motion.origin, motion.yaw) && !motion.invalidBodyLogged) {
+        if (!applyPose(subLevel, motion.mount) && !motion.invalidBodyLogged) {
             motion.invalidBodyLogged = true;
             Speleonautics.LOGGER.error("[Harness] Rigid body unavailable for attached deck {} in {}",
                     subLevel.getUniqueId(), level.dimension().location());
@@ -322,15 +413,15 @@ public final class HarnessSubLevelManager {
         }
         var level = dinosaur.level();
         Motion motion = subLevel instanceof ServerSubLevel server ? MOTION.get(server) : null;
-        float yaw = motion == null ? heading(dinosaur) : motion.yaw;
-        Vec3 origin = deckOrigin(dinosaur, dinosaur.position());
+        HarnessDeckPose from = activePose(dinosaur, subLevel, motion);
         var deck = HarnessTerrainCollision.deckShapes(subLevel);
-        double fraction = HarnessTerrainCollision.allowedFraction(level, deck, origin, movement, yaw, 0);
+        var sweep = HarnessTerrainCollision.sweep(level, deck, from, from.move(movement), null);
+        double fraction = sweep.fraction();
         if (fraction == 1.0) {
             return movement;
         }
         if (motion != null && subLevel instanceof ServerSubLevel server) {
-            motion.logObstruction(server.getLevel(), server, "moving");
+            motion.logObstruction(server.getLevel(), server, "moving", sweep.describe(level));
         }
         return movement.scale(fraction);
     }
@@ -348,8 +439,10 @@ public final class HarnessSubLevelManager {
         float change = Mth.wrapDegrees(yaw - previousYaw);
         if (Math.abs(change) > 0.001F) {
             var deck = HarnessTerrainCollision.deckShapes(subLevel);
+            var from = HarnessSeatedCollision.sample(dinosaur).current()
+                    .deck(dinosaur.position(), previousYaw, dinosaur.getScale());
             double fraction = HarnessTerrainCollision.allowedFraction(dinosaur.level(), deck,
-                    deckOrigin(dinosaur, dinosaur.position()), Vec3.ZERO, previousYaw, change);
+                    from, from.turn(dinosaur.position(), change));
             yaw = previousYaw + change * (float) fraction;
             dinosaur.setYRot(yaw);
         }
@@ -362,7 +455,7 @@ public final class HarnessSubLevelManager {
             return false;
         }
         Motion motion = MOTION.get(subLevel);
-        float fromYaw = motion == null ? heading(dinosaur) : motion.yaw;
+        float fromYaw = motion == null || motion.feet == null ? heading(dinosaur) : motion.yaw;
         float turn = Mth.wrapDegrees(yaw - fromYaw);
         Vec3 movement = destination.subtract(entity.position());
         if (movement.equals(Vec3.ZERO) && turn == 0.0F) {
@@ -370,12 +463,14 @@ public final class HarnessSubLevelManager {
         }
         ServerLevel level = subLevel.getLevel();
         var deck = HarnessTerrainCollision.deckShapes(subLevel);
-        if (HarnessTerrainCollision.allowedFraction(level, deck, deckOrigin(dinosaur, entity.position()),
-                movement, fromYaw, turn) == 1.0) {
+        HarnessDeckPose from = activePose(dinosaur, subLevel, motion);
+        HarnessDeckPose to = from.move(movement).turn(destination, turn);
+        var sweep = HarnessTerrainCollision.sweep(level, deck, from, to, null);
+        if (!sweep.blocked()) {
             return false;
         }
         if (motion != null) {
-            motion.logObstruction(level, subLevel, "riding");
+        motion.logObstruction(level, subLevel, "riding", sweep.describe(level));
         }
         return true;
     }
@@ -386,12 +481,43 @@ public final class HarnessSubLevelManager {
             return;
         }
         Motion motion = MOTION.get(subLevel);
-        if (motion != null) {
-            motion.origin = deckOrigin(dinosaur, dinosaur.position());
-            motion.yaw = dinosaur.getYRot();
-            dinosaur.setYBodyRot(motion.yaw);
+        if (motion != null && motion.feet != null) {
+            Vec3 feet = dinosaur.position();
+            float yaw = dinosaur.getYRot();
+            motion.mount = motion.mount.move(feet.subtract(motion.feet))
+                    .turn(feet, Mth.wrapDegrees(yaw - motion.yaw));
+            motion.feet = feet;
+            motion.yaw = yaw;
+            dinosaur.setYBodyRot(yaw);
             updateMotion(subLevel.getLevel(), subLevel, motion);
         }
+    }
+
+    private static HarnessDeckPose activePose(LivingEntity dinosaur, SubLevel deck, @Nullable Motion motion) {
+        if (motion != null && motion.feet != null) {
+            return motion.mount.move(dinosaur.position().subtract(motion.feet));
+        }
+        if (dinosaur.level().isClientSide && HarnessSeatedCollision.hasPose(dinosaur)) {
+            return HarnessSeatedCollision.sample(dinosaur).current()
+                    .deck(dinosaur.position(), heading(dinosaur), dinosaur.getScale());
+        }
+        return HarnessDeckPose.from(deck, deck.logicalPose());
+    }
+
+    static HarnessDeckPose navigationPose(LivingEntity dinosaur, ServerSubLevel deck) {
+        return activePose(dinosaur, deck, MOTION.get(deck));
+    }
+
+    static float navigationHeading(LivingEntity dinosaur, ServerSubLevel deck) {
+        Motion motion = MOTION.get(deck);
+        return motion == null || motion.feet == null ? heading(dinosaur) : motion.yaw;
+    }
+
+    static HarnessDeckPose portalPose(LivingEntity dinosaur, ServerSubLevel deck, Vec3 feet, float yaw) {
+        Motion motion = MOTION.get(deck);
+        float oldYaw = motion == null || motion.feet == null ? heading(dinosaur) : motion.yaw;
+        return activePose(dinosaur, deck, motion).move(feet.subtract(dinosaur.position()))
+                .turn(feet, Mth.wrapDegrees(yaw - oldYaw));
     }
 
     public static void release(ServerLevel level, LivingEntity dinosaur, String reason) {
@@ -411,7 +537,7 @@ public final class HarnessSubLevelManager {
                 if (handle != null && handle.isValid()) {
                     if (attachedPose != null) {
                         // The remaining blocks must start falling from their carried position.
-                        applyPose(subLevel, attachedPose.origin, attachedPose.yaw);
+                        applyPose(subLevel, attachedPose.mount);
                     }
                     var pipeline = container.physicsSystem().getPipeline();
                     pipeline.resetVelocity(subLevel);
@@ -491,7 +617,7 @@ public final class HarnessSubLevelManager {
         return subLevel != null && isStarterPanel(subLevel, backingPos, level.getBlockState(backingPos));
     }
 
-    static boolean isStarterPanel(ServerSubLevel subLevel, BlockPos backingPos, BlockState state) {
+    static boolean isStarterPanel(SubLevel subLevel, BlockPos backingPos, BlockState state) {
         BlockPos center = subLevel.getPlot().getCenterBlock();
         return state.is(ModBlocks.HARNESS_PANEL.get()) && backingPos.getY() == center.getY()
                 && !backingPos.equals(center.south()) && Math.abs(backingPos.getX() - center.getX()) <= 1
@@ -514,23 +640,19 @@ public final class HarnessSubLevelManager {
                 && Math.max(bounds.maxZ(), candidate.getZ()) - Math.min(bounds.minZ(), candidate.getZ()) + 1 <= MAX_Z;
     }
 
-    public static Vec3 deckOrigin(LivingEntity dinosaur, Vec3 feet) {
-        return feet.add(0.0, dinosaur.getBbHeight() * 0.78 + 1.0, 0.0);
-    }
-
     private static float heading(LivingEntity dinosaur) {
         return dinosaur.getControllingPassenger() instanceof Player ? dinosaur.getYRot() : dinosaur.yBodyRot;
     }
 
-    public static void alignPose(Pose3d pose, SubLevel subLevel, Vec3 origin, float yaw) {
+    public static void alignPose(Pose3d pose, SubLevel subLevel, HarnessDeckPose mount) {
         BlockPos center = subLevel.getPlot().getCenterBlock();
-        pose.orientation().rotationY(Math.toRadians(-yaw));
+        pose.orientation().set(mount.orientation());
         Vector3d position = pose.position();
         pose.rotationPoint().sub(center.getX() + 0.5, center.getY() + 1.0, center.getZ() + 0.5, position);
-        pose.orientation().transform(position).add(origin.x, origin.y, origin.z);
+        pose.orientation().transform(position).add(mount.origin().x, mount.origin().y, mount.origin().z);
     }
 
-    private static boolean applyPose(ServerSubLevel subLevel, Vec3 origin, float yaw) {
+    private static boolean applyPose(ServerSubLevel subLevel, HarnessDeckPose mount) {
         RigidBodyHandle handle = RigidBodyHandle.of(subLevel);
         var centerOfMass = subLevel.getMassTracker().getCenterOfMass();
         if (handle == null || !handle.isValid() || centerOfMass == null || !centerOfMass.isFinite()) {
@@ -538,7 +660,7 @@ public final class HarnessSubLevelManager {
         }
         Pose3d pose = subLevel.logicalPose();
         pose.rotationPoint().set(centerOfMass);
-        alignPose(pose, subLevel, origin, yaw);
+        alignPose(pose, subLevel, mount);
         handle.teleport(pose.position(), pose.orientation());
         SubLevelContainer.getContainer(subLevel.getLevel()).physicsSystem().getPipeline().resetVelocity(subLevel);
         subLevel.updateBoundingBox();
@@ -546,23 +668,40 @@ public final class HarnessSubLevelManager {
     }
 
     private static final class Motion {
-        private Vec3 origin;
+        private HarnessDeckPose mount;
+        private Vec3 feet;
         private float yaw;
+        private HarnessTorsoPose torso;
+        private float seatGoal = -1;
+        private long retrySeatAt;
+        private long nextSeatAlert;
         private long nextObstructionLog;
         private boolean invalidBodyLogged;
         private boolean layoutChecked;
 
-        private Motion(Vec3 origin, float yaw) {
-            this.origin = origin;
-            this.yaw = yaw;
+        private Motion(HarnessDeckPose mount) {
+            this.mount = mount;
         }
 
-        private void logObstruction(ServerLevel level, ServerSubLevel subLevel, String action) {
+        private void alertSeatObstruction(ServerLevel level, LivingEntity dinosaur, ServerSubLevel subLevel, float goal) {
+            long now = level.getGameTime();
+            if (now < nextSeatAlert) {
+                return;
+            }
+            nextSeatAlert = now + 60;
+            if (dinosaur instanceof TamableAnimal animal && animal.getOwner() instanceof Player owner) {
+                owner.displayClientMessage(Component.translatable(goal == 1
+                        ? "message.speleonautics.harness.sit_blocked" : "message.speleonautics.harness.stand_blocked"), true);
+            }
+            logObstruction(level, subLevel, goal == 1 ? "sitting" : "standing", "insufficient transition clearance");
+        }
+
+        private void logObstruction(ServerLevel level, ServerSubLevel subLevel, String action, String obstacle) {
             long now = level.getGameTime();
             if (now >= this.nextObstructionLog) {
                 this.nextObstructionLog = now + 100;
-                Speleonautics.LOGGER.info("[Harness] Terrain blocked deck {} while {} in {} at {}",
-                        subLevel.getUniqueId(), action, level.dimension().location(), this.origin);
+                Speleonautics.LOGGER.info("[Harness] Deck {} blocked while {} in {} at {} by {}",
+                        subLevel.getUniqueId(), action, level.dimension().location(), this.mount.origin(), obstacle);
             }
         }
     }

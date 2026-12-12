@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aeronautics"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "aeronautics:mounted_potato_cannon"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    "SR  RS",
+    "PKCKPP",
+    "SR PRS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/copper"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "K": {
+      "item": "create:cogwheel"
+    },
+    "C": {
+      "item": "speleonautics:pewen_rubber_block"
+    }
+  },
+  "result": {
+    "id": "aeronautics:mounted_potato_cannon",
+    "count": 2
+  },
+  "accept_mirrored": true
+}

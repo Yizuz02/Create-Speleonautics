@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "speleonautics:pewen_rubber_block"
+    }
+  ],
+  "result": {
+    "id": "speleonautics:pewen_rubber",
+    "count": 9
+  }
+}

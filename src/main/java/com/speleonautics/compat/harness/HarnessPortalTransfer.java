@@ -7,7 +7,6 @@ import dev.ryanhcode.sable.api.sublevel.ServerSubLevelContainer;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.index.SableTags;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
-import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.nbt.CompoundTag;
@@ -31,13 +30,22 @@ public final class HarnessPortalTransfer {
     private final ServerSubLevel source;
     private final ServerSubLevelContainer targetContainer;
     private final ServerSubLevel target;
+    private final HarnessDeckPose exitPose;
+    private final Vec3 exitFeet;
+    private final float exitYaw;
+    private final float sit;
 
     private HarnessPortalTransfer(ServerSubLevelContainer sourceContainer, ServerSubLevel source,
-            ServerSubLevelContainer targetContainer, ServerSubLevel target) {
+            ServerSubLevelContainer targetContainer, ServerSubLevel target,
+            HarnessDeckPose exitPose, Vec3 exitFeet, float exitYaw, float sit) {
         this.sourceContainer = sourceContainer;
         this.source = source;
         this.targetContainer = targetContainer;
         this.target = target;
+        this.exitPose = exitPose;
+        this.exitFeet = exitFeet;
+        this.exitYaw = exitYaw;
+        this.sit = sit;
     }
 
     public static boolean needsTransfer(Entity entity, DimensionTransition transition) {
@@ -69,31 +77,32 @@ public final class HarnessPortalTransfer {
             }
         }
 
-        Vec3 origin = HarnessSubLevelManager.deckOrigin(dinosaur, transition.pos());
         float yaw = transition.yRot();
+        var pose = HarnessSubLevelManager.portalPose(dinosaur, source, transition.pos(), yaw);
         ServerSubLevel target = null;
         try {
             var deck = HarnessTerrainCollision.deckShapes(source);
-            loadExitChunks(destination, origin, deck.shapes());
-            if (HarnessTerrainCollision.obstructed(destination, deck, origin, yaw)
+            loadExitChunks(destination, HarnessTerrainCollision.bounds(deck, pose));
+            if (HarnessTerrainCollision.obstructed(destination, deck, pose)
                     || !destination.noCollision(dinosaur, dinosaur.getBoundingBox().move(
                             transition.pos().subtract(dinosaur.position())))) {
                 Speleonautics.LOGGER.info("[Harness] Portal exit blocked for deck {} in {} at {}",
-                        source.getUniqueId(), destination.dimension().location(), origin);
+                        source.getUniqueId(), destination.dimension().location(), pose.origin());
                 return null;
             }
 
-            target = HarnessSubLevelManager.allocate(targetContainer, origin);
+            target = HarnessSubLevelManager.allocate(targetContainer, pose.origin());
             int blocks = copyPlot(source, target);
-            HarnessSubLevelManager.finishPlot(targetContainer, target, origin, yaw);
+            HarnessSubLevelManager.finishPlot(targetContainer, target, pose);
             Speleonautics.LOGGER.info("[Harness] Prepared portal transfer {} -> {} from {} to {} ({} blocks)",
                     source.getUniqueId(), target.getUniqueId(), source.getLevel().dimension().location(),
                     destination.dimension().location(), blocks);
-            return new HarnessPortalTransfer(sourceContainer, source, targetContainer, target);
+            return new HarnessPortalTransfer(sourceContainer, source, targetContainer, target, pose,
+                    transition.pos(), yaw, HarnessSeatedCollision.sample(dinosaur).current().sit());
         } catch (RuntimeException exception) {
             HarnessSubLevelManager.discard(targetContainer, target);
             Speleonautics.LOGGER.error("[Harness] Portal transfer failed for deck {} to {} at {}; source retained",
-                    source.getUniqueId(), destination.dimension().location(), origin, exception);
+                    source.getUniqueId(), destination.dimension().location(), pose.origin(), exception);
             return null;
         }
     }
@@ -107,8 +116,11 @@ public final class HarnessPortalTransfer {
         }
 
         dinosaur.setYBodyRot(dinosaur.getYRot());
-        Vec3 origin = HarnessSubLevelManager.deckOrigin(dinosaur, dinosaur.position());
-        HarnessSubLevelManager.bind(this.targetContainer, this.target, dinosaur, origin);
+        Vec3 feet = dinosaur.position();
+        float yaw = dinosaur.getYRot();
+        HarnessDeckPose pose = exitPose.move(feet.subtract(exitFeet))
+                .turn(feet, net.minecraft.util.Mth.wrapDegrees(yaw - exitYaw));
+        HarnessSubLevelManager.bind(this.targetContainer, this.target, dinosaur, pose, yaw, sit);
         HarnessSubLevelManager.unbind(this.sourceContainer, this.source, dinosaur.getUUID());
         HarnessSubLevelManager.discard(this.sourceContainer, this.source);
         Speleonautics.LOGGER.info("[Harness] Portal transfer committed {} -> {} for dinosaur {} in {}",
@@ -116,17 +128,11 @@ public final class HarnessPortalTransfer {
                 dinosaur.level().dimension().location());
     }
 
-    private static void loadExitChunks(ServerLevel destination, Vec3 origin, List<AABB> deck) {
-        double radius = 1.0;
-        for (AABB shape : deck) {
-            double x = Math.max(Math.abs(shape.minX), Math.abs(shape.maxX));
-            double z = Math.max(Math.abs(shape.minZ), Math.abs(shape.maxZ));
-            radius = Math.max(radius, Math.hypot(x, z) + 1.0);
-        }
-        int minX = SectionPos.blockToSectionCoord(origin.x - radius);
-        int maxX = SectionPos.blockToSectionCoord(origin.x + radius);
-        int minZ = SectionPos.blockToSectionCoord(origin.z - radius);
-        int maxZ = SectionPos.blockToSectionCoord(origin.z + radius);
+    private static void loadExitChunks(ServerLevel destination, AABB bounds) {
+        int minX = SectionPos.blockToSectionCoord(bounds.minX - 1);
+        int maxX = SectionPos.blockToSectionCoord(bounds.maxX + 1);
+        int minZ = SectionPos.blockToSectionCoord(bounds.minZ - 1);
+        int maxZ = SectionPos.blockToSectionCoord(bounds.maxZ + 1);
         for (int x = minX; x <= maxX; x++) {
             for (int z = minZ; z <= maxZ; z++) {
                 destination.getChunk(x, z);
